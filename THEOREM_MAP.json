@@ -1,0 +1,192 @@
+{
+  "bundle": "stiff-sound-phase-diagram-v8",
+  "title": "Sharp Stiff-Fluid Sound Asymptotics and Sectorial Bounds for Causal Relaxation Systems",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "lean_audited_declarations": 34,
+  "lean_role": "supplementary_algebraic_finite_sum_coercivity_and_conditional_integer_checks",
+  "claims": [
+    {
+      "id": "Proposition 2.1",
+      "label": "prop:reduction",
+      "statement": "Self-contained full-disc microcausality measure reduction to Aset, speed saturation, and 1D Fenchel-Legendre bridge.",
+      "paper_proof": "ANALYTICALLY_PROVED",
+      "lean_support": [],
+      "lean_status": "NOT_FORMALIZED_IN_LEAN",
+      "python_verification": "Consistent with Check 2 & Check 6b sampled LP at rho = inf",
+      "python_status": "ANALYTICALLY_PROVED"
+    },
+    {
+      "id": "Theorem 2.2",
+      "label": "thm:strong_duality",
+      "statement": "Strip strong duality Delta_primal(B) = Delta_dual(B) and finite-discrete dual density for all B > 0 (specializing hexagon:2612.03779v1 Thm 4.1).",
+      "paper_proof": "ANALYTICALLY_PROVED",
+      "lean_support": [
+        "stieltjes_diff_identity",
+        "strip_stieltjes_conversion"
+      ],
+      "lean_status": "LEAN_SUPPORTING_LEMMA",
+      "python_verification": "scripts/verify.py:check_2_strong_duality_kkt (50-digit Arb order-12 Taylor-model global feasibility on [0, inf) at B=6,8,10,12,14)",
+      "python_status": "FINITE_INSTANCE_ARB_CERTIFIED"
+    },
+    {
+      "id": "Proposition 2.3",
+      "label": "prop:infinite_support",
+      "statement": "Every feasible sigma in Aset has 0 in supp(sigma); every maximizer for B > 0 satisfies sigma_*({0}) = 0; no dual pair with r_0 > 0 attains Delta(B).",
+      "paper_proof": "ANALYTICALLY_PROVED",
+      "lean_support": [
+        "primal_leading_tail_cancel",
+        "primal_cubic_tail_negative"
+      ],
+      "lean_status": "LEAN_SUPPORTING_LEMMA",
+      "python_verification": "scripts/verify.py:check_2_strong_duality_kkt (epsilon-regularized primal global Arb certification at B=6..14)",
+      "python_status": "FINITE_INSTANCE_ARB_CERTIFIED"
+    },
+    {
+      "id": "Lemma 2.4",
+      "label": "lem:primal_admissibility",
+      "statement": "Holomorphic strip primal admissibility under uniform cosh(x)|phi(x+iy)| -> 0 strip decay and upper-boundary bound Re phi(x+i*pi/2) <= w(x).",
+      "paper_proof": "ANALYTICALLY_PROVED",
+      "lean_support": [],
+      "lean_status": "NOT_FORMALIZED_IN_LEAN",
+      "python_verification": "scripts/verify.py:check_3_fejer_primal_certificates (finite-B Fejer test witness)",
+      "python_status": "NUMERICALLY_ESTIMATED"
+    },
+    {
+      "id": "Theorem 3.1",
+      "label": "thm:exact_constant",
+      "statement": "Exact limit C_0(inf) = 32/(pi*e) and sharp three-term asymptotic law E_disc(1-delta) = (4/pi)*delta*ln((32/(pi*delta))*ln(1/delta)) + o(delta) (an asymptotic upper bound on compatible physical and operator classes).",
+      "paper_proof": "ANALYTICALLY_PROVED",
+      "lean_support": [
+        "legendre_e_cancellation",
+        "strip_prefactor_identity",
+        "fejer_objective_cancellation",
+        "cert_C0_lower_int",
+        "cert_C0_upper_int",
+        "cert_32_over_pi_lower_int",
+        "cert_32_over_pi_upper_int",
+        "cert_third_term_const_lower_int",
+        "cert_third_term_const_upper_int",
+        "cert_C0_strictly_inside_prior_bracket"
+      ],
+      "lean_status": "LEAN_SUPPORTING_AND_CONDITIONAL_INTEGER_CHECKS",
+      "python_verification": "scripts/verify.py:check_1_exact_constants (50-digit mpmath); check_4_meromorphic_dual_comb (Arb Taylor-model certified C0_ub=3.76896848 at B=12); check_3_fejer_primal_certificates (float64 Lipschitz M_feas_ub + Simpson J numerical estimates)",
+      "python_status": "FINITE_INSTANCE_ARB_DUAL_AND_NUMERICAL_FEJER"
+    },
+    {
+      "id": "Conjecture 3.2",
+      "label": "conj:c1",
+      "statement": "Open conjecture: Delta(B) = (32/(pi*e))*B*e^{-pi B/2} + (32/e^2)*B*e^{-pi B} + o(B*e^{-pi B}).",
+      "paper_proof": "OPEN_CONJECTURE",
+      "lean_support": [
+        "cert_c1_bracket_int"
+      ],
+      "lean_status": "LEAN_CONDITIONAL_INTEGER_CHECK",
+      "python_verification": "scripts/verify.py:check_2_strong_duality_kkt (50-digit Arb KKT point estimates 4.3224378 -> 4.3307290; E2 = -102.7 -> -258.8; certified interval bracket does not isolate c_1 at B=14)",
+      "python_status": "NUMERICALLY_ESTIMATED"
+    },
+    {
+      "id": "Theorem 4.1",
+      "label": "thm:reversible_nogo",
+      "statement": "Reversible ceiling R_phys*Gamma_s <= (16/(3*pi))*cos^3(alpha) <= 4*delta ((2*alpha+sin(2*alpha))/pi = c_s) for linearized relativistic Boltzmann equations and passive k-independent purely relaxational Stieltjes kernels.",
+      "paper_proof": "ANALYTICALLY_PROVED",
+      "lean_support": [
+        "cauchy_schwarz_2d",
+        "reversible_deficit_nonneg",
+        "reversible_fourier_integrand_bound",
+        "reversible_fourier_4delta",
+        "reversible_angle_deriv_nonneg",
+        "stieltjes_realization_norm_one",
+        "stieltjes_schur_complement_exact"
+      ],
+      "lean_status": "LEAN_SUPPORTING_LEMMA",
+      "python_verification": "scripts/verify.py:check_1_exact_constants (50-digit reversible ceiling samples) and check_5_reversible_kinetics_and_stieltjes (1+1d RTA cut-scale & 1-pole Stieltjes + realization contraction check)",
+      "python_status": "NUMERICALLY_VERIFIED"
+    },
+    {
+      "id": "Theorem 4.2",
+      "label": "thm:fixed_N_nogo",
+      "statement": "For every fixed algebraic degree N >= 1, every causal polynomial spectral curve P(omega, k) = 0 obeys R_phys*Gamma_s <= C_N * delta.",
+      "paper_proof": "ANALYTICALLY_PROVED",
+      "lean_support": [],
+      "lean_status": "NOT_FORMALIZED_IN_LEAN",
+      "python_verification": "N/A (qualitative compactness theorem)",
+      "python_status": "ANALYTICALLY_PROVED"
+    },
+    {
+      "id": "Proposition 4.3",
+      "label": "prop:CN_order",
+      "statement": "Sharp linear order C_N = Theta(N) as N -> inf (upper bound via irreducible-factor Jensen N-valency + Poisson + Section 5 at alpha=p=1; lower bound C_N >= 2(N-1) via GZN Cayley-transform chain; Prop 6.2 gives (N+1)/8 along odd N=2m+1, m>=60 within the normal class).",
+      "paper_proof": "ANALYTICALLY_PROVED",
+      "lean_support": [],
+      "lean_status": "NOT_FORMALIZED_IN_LEAN",
+      "python_verification": "Analytically proved via GZN Cayley-transform chain (C_N >= 2(N-1)); normal-class comparison witnessed by Check 7b",
+      "python_status": "ANALYTICALLY_PROVED"
+    },
+    {
+      "id": "Theorem 5.1",
+      "label": "thm:kato_phase_diagram",
+      "statement": "Kato rho-sectorial two-sided scaling law R_phys*Gamma_s^{max,rho}(1-delta) asymp_rho delta*(ln(1/delta))^{(2/pi)*arctan(rho)} for all 0 <= rho < inf.",
+      "paper_proof": "ANALYTICALLY_PROVED",
+      "lean_support": [
+        "corner_exponent_identity",
+        "corner_exponent_bounds",
+        "halfdisc_poisson_kernel_lower",
+        "delay_line_D_bounds",
+        "contraction_from_0_2"
+      ],
+      "lean_status": "LEAN_SUPPORTING_LEMMA",
+      "python_verification": "scripts/verify.py:check_6_kato_fractional_law (50-digit Arb Toeplitz Rouche + direct ||V||_2=1 for rho<=1 fractional shift pencils; sampled degree-90 truncated Kato LP diagnostic with grid-resolution test)",
+      "python_status": "FINITE_INSTANCE_ARB_ROUCHE_AND_SAMPLED_LP_DIAGNOSTIC"
+    },
+    {
+      "id": "Theorem 6.1",
+      "label": "thm:delay_line",
+      "statement": "Explicit real strictly coercive non-normal delay-line matrix pencils H_m = (m/L)(I - S_m) satisfy ||V||_2 = 1, Re(H_m) > 0, Gamma_s = delta*L*(1+1/m), R_phys = 1 + o(1), and R_phys*Gamma_s = (1+o(1))*delta*ln(1/delta).",
+      "paper_proof": "ANALYTICALLY_PROVED",
+      "lean_support": [
+        "delay_line_D_bounds",
+        "contraction_from_0_2",
+        "delay_line_coercivity_identity",
+        "delay_line_accretive",
+        "delay_line_strictly_coercive",
+        "delay_line_exact_attenuation_sum",
+        "delay_line_gamma_formula",
+        "cert_delay_line_breaches_reversible_4",
+        "cert_delay_line_N1601_gt_28"
+      ],
+      "lean_status": "LEAN_SUPPORTING_AND_CONDITIONAL_INTEGER_CHECKS",
+      "python_verification": "scripts/verify.py:check_7_delay_line_and_normal_realizations (50-digit Arb closed-form Rouche certification for N=81..1601; direct matrix norm/coercivity for N<=401)",
+      "python_status": "FINITE_INSTANCE_ARB_ROUCHE_CERTIFIED"
+    },
+    {
+      "id": "Proposition 6.2",
+      "label": "prop:normal_realization",
+      "statement": "Explicit normal real underdamped relaxation matrices H = Y^{-1} ([H, H^T] = 0, Re(H) > 0, exact rho(H) = 2*cot(pi/(2m)) = Theta(m)) realize Gamma_s = delta*(ln(1/delta)+1), R_phys >= 1/4, and R_phys*Gamma_s >= (1/4)*delta*(ln(1/delta)+1) along delta = e^{-m} for all m >= 60.",
+      "paper_proof": "ANALYTICALLY_PROVED",
+      "lean_support": [],
+      "lean_status": "NOT_FORMALIZED_IN_LEAN",
+      "python_verification": "scripts/verify.py:check_7_delay_line_and_normal_realizations (100-digit Arb speed-deficit & scalar Woodbury+Rouche R >= 1/4 + float64 matrix consistency checks for m=60,100,160)",
+      "python_status": "INTERVAL_CERTIFIED_SCALAR_ROUCHE_BOUND_AND_FLOAT64_MATRIX_CONSISTENCY_CHECK"
+    },
+    {
+      "id": "Theorem 6.3",
+      "label": "thm:arctan_cascade",
+      "statement": "Explicit real finite-dimensional accretive all-pass arctan-cascade pencils (Re(H) = v v^T >= 0, Q_L(s) ~ exp(-(4L/pi)*arctan s)) realize Gamma_s = (4/pi)*delta*ln(1/delta) and liminf R_phys >= 1, closing the leading-coefficient gap to E_{pencil,inf}(1-delta) = (4/pi + o(1))*delta*ln(1/delta).",
+      "paper_proof": "ANALYTICALLY_PROVED",
+      "lean_support": [],
+      "lean_status": "NOT_FORMALIZED_IN_LEAN",
+      "python_verification": "scripts/verify.py:check_7_delay_line_and_normal_realizations (float64 matrix structural/transfer checks at N=121,321 + 50-digit complex-Arb acb full-circle Rouche bounds at L=30,60,150 reaching 94.0% of 4L/pi)",
+      "python_status": "INTERVAL_CERTIFIED_SCALAR_ROUCHE_BOUND_AND_FLOAT64_MATRIX_CONSISTENCY_CHECK"
+    },
+    {
+      "id": "Corollary 6.4",
+      "label": "cor:normal_exact_leading",
+      "statement": "Combining Theorem 6.3 with Egervary / Levy-Shalit real finite orthogonal power dilation proves the limit equality lim_{delta->0} E_normal(1-delta)/(delta*ln(1/delta)) = lim_{delta->0} E_{pencil,inf}(1-delta)/(delta*ln(1/delta)) = 4/pi (equivalently E_{pencil,inf} - E_normal = o(delta*ln(1/delta))), where E_normal ranges over causal pencils with a real, normal, strictly accretive nonhydrodynamic relaxation block (the full generator kV - iH is generally nonnormal). Finite-delta equality of the two extremal functions is not claimed.",
+      "paper_proof": "ANALYTICALLY_PROVED",
+      "lean_support": [],
+      "lean_status": "NOT_FORMALIZED_IN_LEAN",
+      "python_verification": "scripts/verify.py:check_7_delay_line_and_normal_realizations (Check 7d: explicit Levy-Shalit real orthogonal dilation for K=1,3,7,15 + 50-digit Arb A(L^-2)/(2L/pi) -> 1 across L=30,60,150,1000)",
+      "python_status": "FLOAT64_MATRIX_CONSISTENCY_CHECK_AND_ARB_SCALAR_RATIOS"
+    }
+  ]
+}

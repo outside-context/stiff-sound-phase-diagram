@@ -1,0 +1,39 @@
+info: stiff_sound_phase_diagram: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/7] Built StiffSoundPhaseDiagram (2.0s)
+ℹ [5/7] Built StiffSoundPhaseDiagram.AxiomAudit (446ms)
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:6:0: 'StiffSoundPhaseDiagram.cauchy_schwarz_2d' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:7:0: 'StiffSoundPhaseDiagram.stieltjes_diff_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:8:0: 'StiffSoundPhaseDiagram.strip_stieltjes_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:9:0: 'StiffSoundPhaseDiagram.primal_leading_tail_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:10:0: 'StiffSoundPhaseDiagram.primal_cubic_tail_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:11:0: 'StiffSoundPhaseDiagram.legendre_e_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:12:0: 'StiffSoundPhaseDiagram.strip_prefactor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:13:0: 'StiffSoundPhaseDiagram.fejer_objective_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:14:0: 'StiffSoundPhaseDiagram.cert_C0_lower_int' does not depend on any axioms
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:15:0: 'StiffSoundPhaseDiagram.cert_C0_upper_int' does not depend on any axioms
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:16:0: 'StiffSoundPhaseDiagram.cert_32_over_pi_lower_int' does not depend on any axioms
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:17:0: 'StiffSoundPhaseDiagram.cert_32_over_pi_upper_int' does not depend on any axioms
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:18:0: 'StiffSoundPhaseDiagram.cert_third_term_const_lower_int' does not depend on any axioms
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:19:0: 'StiffSoundPhaseDiagram.cert_third_term_const_upper_int' does not depend on any axioms
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:20:0: 'StiffSoundPhaseDiagram.cert_C0_strictly_inside_prior_bracket' does not depend on any axioms
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:21:0: 'StiffSoundPhaseDiagram.cert_c1_bracket_int' does not depend on any axioms
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:22:0: 'StiffSoundPhaseDiagram.reversible_deficit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:23:0: 'StiffSoundPhaseDiagram.reversible_fourier_integrand_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:24:0: 'StiffSoundPhaseDiagram.reversible_fourier_4delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:25:0: 'StiffSoundPhaseDiagram.reversible_angle_deriv_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:26:0: 'StiffSoundPhaseDiagram.stieltjes_realization_norm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:27:0: 'StiffSoundPhaseDiagram.stieltjes_schur_complement_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:28:0: 'StiffSoundPhaseDiagram.corner_exponent_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:29:0: 'StiffSoundPhaseDiagram.corner_exponent_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:30:0: 'StiffSoundPhaseDiagram.halfdisc_poisson_kernel_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:31:0: 'StiffSoundPhaseDiagram.delay_line_D_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:32:0: 'StiffSoundPhaseDiagram.contraction_from_0_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:33:0: 'StiffSoundPhaseDiagram.delay_line_coercivity_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:34:0: 'StiffSoundPhaseDiagram.delay_line_accretive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:35:0: 'StiffSoundPhaseDiagram.delay_line_strictly_coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:36:0: 'StiffSoundPhaseDiagram.delay_line_exact_attenuation_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:37:0: 'StiffSoundPhaseDiagram.delay_line_gamma_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:38:0: 'StiffSoundPhaseDiagram.cert_delay_line_breaches_reversible_4' does not depend on any axioms
+info: StiffSoundPhaseDiagram/AxiomAudit.lean:39:0: 'StiffSoundPhaseDiagram.cert_delay_line_N1601_gt_28' does not depend on any axioms
+Build completed successfully (7 jobs).

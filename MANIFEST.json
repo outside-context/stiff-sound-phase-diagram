@@ -1,0 +1,105 @@
+{
+  "bundle": "stiff-sound-phase-diagram-v9",
+  "files": [
+    {
+      "path": "BUILD_RECEIPT.log",
+      "bytes": 5484,
+      "sha256": "03849b75e9979a009a543bed910033cf5f2c980b2e8b939d9b7e82add066f61c"
+    },
+    {
+      "path": "HEXAGON_SUBMISSION.md",
+      "bytes": 4281,
+      "sha256": "97ca2829ad5d6e298aab34f85177e5f566c75f7f68eb8639dd3b483b453d52a3"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1071,
+      "sha256": "330d176df16ad29a2431a2966e4817f801d2948e672a2e40b7bd4cdac2ba8205"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7197,
+      "sha256": "7693418ccbbc45860ead4ba077f308c7ea09d951488c6d43af5df9dcc0c52d0d"
+    },
+    {
+      "path": "THEOREM_MAP.json",
+      "bytes": 11221,
+      "sha256": "37705ecefd3a3a72aec0103d1d5b383d329deed0e7eab2ddb018e555884922ce"
+    },
+    {
+      "path": "assets/overview.png",
+      "bytes": 230935,
+      "sha256": "bff6bc2b101a60de9b91e1a7693090841dd502baa179ae9f0024972e605f926e"
+    },
+    {
+      "path": "certs/verification_receipt.json",
+      "bytes": 30958,
+      "sha256": "5e19f002f3317dfae36ab9496d16d75215797d4a1f4065b78e5aee55d95fc179"
+    },
+    {
+      "path": "lean/StiffSoundPhaseDiagram/AxiomAudit.lean",
+      "bytes": 2391,
+      "sha256": "4102a9a9b9ad8df068a539c10ab1931b1d292543f8efd4c78763bd34b4b27f01"
+    },
+    {
+      "path": "lean/StiffSoundPhaseDiagram.lean",
+      "bytes": 26478,
+      "sha256": "67f1a2fecae3de65d2b5039f03b1e9939557a9323adf29ec9057b4aacbd2a9f8"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "bytes": 237,
+      "sha256": "ee9c4904ed10d9f8e7ce74460482b68575928e7d38a04fe839d41b8e27fbe041"
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    {
+      "path": "paper/figures/fig1_exact_constant_convergence.pdf",
+      "bytes": 40367,
+      "sha256": "4aea07f430ce9029ae880429d0c1eee7a42aaadec7050fa0e6e9d9a5f6f6ed5b"
+    },
+    {
+      "path": "paper/figures/fig2_kato_phase_diagram.pdf",
+      "bytes": 43334,
+      "sha256": "64d1a56edb287d65e210d1c63e3beba3217ef18118851d56b53fac1b87211edf"
+    },
+    {
+      "path": "paper/figures/fig3_delay_line_breach.pdf",
+      "bytes": 43960,
+      "sha256": "6d350d910f38519f0843e0413a2a3012d7253c8c6bd5759e6e7baf4725b30dfc"
+    },
+    {
+      "path": "paper/generate_figs.py",
+      "bytes": 16186,
+      "sha256": "a07d8b3796afcc32ee5ad996b48f182e61054eb2d4c4955be615f4adc84e8524"
+    },
+    {
+      "path": "paper/main.pdf",
+      "bytes": 872409,
+      "sha256": "40744e1c7c8599a1d58388ef4b352ad4145ea4f053544f90aeaf193af6308e20"
+    },
+    {
+      "path": "paper/main.tex",
+      "bytes": 136714,
+      "sha256": "2f87f188db995b148f234f0e8767d226eea32e28838c6cae5cce31717e90436b"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 186,
+      "sha256": "d6af327b344fac09269a03545dba82e4d3de6102bcda21fa9ee9a38ccc39f302"
+    },
+    {
+      "path": "scripts/test_verify_negative.py",
+      "bytes": 16587,
+      "sha256": "c9225b99b0c1b154267c76fde6b4031d414642b2d0c50a2928a33291c2c060f3"
+    },
+    {
+      "path": "scripts/verify.py",
+      "bytes": 107622,
+      "sha256": "df0b17c0e6644bbbf6fde0ced61d87b61c87952854cbec016b9ded7e92cfc068"
+    }
+  ]
+}

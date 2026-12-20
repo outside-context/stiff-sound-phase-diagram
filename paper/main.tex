@@ -1,0 +1,1292 @@
+\pdfoutput=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[obeyspaces]{url}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+
+\linespread{1.04}
+\emergencystretch=2.0em
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\DeclareUrlCommand\code{\urlstyle{tt}}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\.\do\/}
+\makeatother
+
+\hypersetup{
+  pdftitle={Sharp Stiff-Fluid Sound Asymptotics and Sectorial Bounds for Causal Relaxation Systems},
+  pdfauthor={Whetstone Math},
+  pdfcreator={},
+  pdfproducer={},
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cs}{c_s}
+\newcommand{\Aset}{\mathcal{A}}
+\newcommand{\Pprob}{\mathcal{P}}
+\newcommand{\Hcal}{\mathcal{H}}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\csch}{csch}
+\DeclareMathOperator{\arsech}{arsech}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Li}{Li}
+
+\title{\bfseries Sharp Stiff-Fluid Sound Asymptotics and Sectorial Bounds\\for Causal Relaxation Systems}
+\author{Whetstone Math}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Relativistic microcausality restricts any gapless sound branch $\omega(k)=\cs k-\frac{i}{2}\Gamma_s k^2+O(k^3)$ on a complex-momentum disc $|k|<R$ to satisfy $\ImPart\omega(k)\le|\ImPart k|$. Denote by $\mathcal{E}_{\mathrm{disc}}(\cs)$ the supremum of $R\,\Gamma_s$ over all holomorphic real-response branches obeying this disc inequality (an upper bound on every compatible operator class $\mathcal{E}_{\mathrm{pencil},\rho}$ and unitary QFT class $\mathcal{E}_{\mathrm{QFT}}$ upon setting $R=R_{\mathrm{phys}}$). We establish two principal results as $\delta=1-\cs\downarrow 0$. First, constructing the canonical strip outer phase $\Phi_B'(z)=B+\frac{2}{\pi}(1-z\coth z)$ and pairing a doubled-strip capped Clark-measure dual comb with a one-sided Fej\'er primal certificate, we prove $\lim_{B\to\infty}\Delta(B)/(Be^{-\frac{\pi}{2}B})=\frac{32}{\pi e}$ and obtain the sharp three-term asymptotic law
+\[
+  \mathcal{E}_{\mathrm{disc}}(1-\delta)
+  = \frac{4}{\pi}\,\delta\ln\!\left(\frac{32}{\pi\,\delta}\ln\frac{1}{\delta}\right) + o(\delta).
+\]
+Second, across causal dissipative pencils $kV-iH$ ($V=V^\dagger$, $\|V\|_{\mathrm{op}}\le 1$, $\RePart H\succeq 0$), uniform Kato $\rho$-sectoriality $W(H)\subset\{\RePart z\ge 0,\;|\ImPart z|\le\rho\RePart z\}$ yields the exact two-sided fractional-logarithmic law $\mathcal{E}_{\mathrm{pencil},\rho}(1-\delta)\asymp_\rho \delta(\ln\frac{1}{\delta})^{\frac{2}{\pi}\arctan\rho}$, interpolating continuously between a linear $4\delta$ ceiling for reversible ($\rho=0$) kinetic/Stieltjes systems (and $C_N\delta$ with sharp order $C_N=\Theta(N)$ for fixed algebraic degree $N<\infty$) and full $\delta\ln\frac{1}{\delta}$ scaling as $\rho\to\infty$. Furthermore, combining an all-pass $\arctan$-cascade realization with finite orthogonal power dilation proves that the leading coefficient $\frac{4}{\pi}$ is asymptotically sharp even for causal pencils whose nonhydrodynamic relaxation block is real, normal, and strictly accretive (the full generator $kV-i\mathcal{H}$ remaining generally nonnormal): $\lim_{\delta\downarrow 0}\mathcal{E}_{\mathrm{normal}}(1-\delta)/(\delta\ln\frac{1}{\delta})=\lim_{\delta\downarrow 0}\mathcal{E}_{\mathrm{pencil},\infty}(1-\delta)/(\delta\ln\frac{1}{\delta})=\frac{4}{\pi}$.
+\end{abstract}
+
+\section{Introduction and Summary of Main Results}
+\label{sec:intro}
+
+Microscopic causality in a Lorentz-invariant quantum field theory requires retarded two-point Green's functions of local operators in a stationary, homogeneous equilibrium state to be analytic in the forward light-cone tube $\ImPart\omega > |\ImPart\vec k|$~\cite{Heller:2022ejw,Heller:2023jtd,Creminelli:2025clsz}. Consider a gapless sound dispersion branch $\omega(k) = \cs k - \frac{i}{2}\Gamma_s k^2 + O(k^3)$ obeying real-response symmetry $\omega(k) = -\overline{\omega(-\bar k)}$. We define the \emph{physical convergence radius} $R_{\mathrm{phys}}\ge 0$ to be the supremum of radii $R>0$ on which $\omega(k)$ is holomorphic and corresponds to a genuine physical-sheet pole (or normalizable eigenmode) of the retarded dynamics, so that microcausality enforces
+\begin{equation}
+  \ImPart\omega(k) \le |\ImPart k|
+  \qquad \text{for all } k \in \C \text{ with } |k| < R_{\mathrm{phys}}.
+  \label{eq:microcausality}
+\end{equation}
+As emphasized by Gavassino~\cite{Gavassino:2023gdn,Gavassino:2026plb,Gavassino:2026cdh} (see also~\cite{Grozdanov:2019uhi,Grozdanov:2020gr}), dispersion inequalities alone cannot guarantee global causality without controlling where $\omega(k)$ remains a physical mode. Conceptually, one distinguishes the Taylor convergence radius $R_{\mathrm{Taylor}}$, the maximal disc radius $R_{\mathrm{ineq}}\le R_{\mathrm{Taylor}}$ on which~\eqref{eq:microcausality} holds, and the physical-sheet pole radius $R_{\mathrm{phys}}\le R_{\mathrm{ineq}}$ (where~\eqref{eq:microcausality} is enforced by microcausality, though the analytic continuation could accidentally satisfy~\eqref{eq:microcausality} on a larger disc). Our exact extremal theorem characterizes $\mathcal{E}_{\mathrm{disc}}$ on any disc $|k|<R$ where~\eqref{eq:microcausality} holds, and applies to physical systems by restriction to $R=R_{\mathrm{phys}}$.
+
+To keep analytic and physical claims cleanly separated, we distinguish three extremal quantities at sound speed $\cs=1-\delta\in(0,1)$:
+\begin{equation}
+  \mathcal{E}_{\mathrm{QFT}}(\cs) \;\le\; \mathcal{E}_{\mathrm{disc}}(\cs),
+  \qquad
+  \mathcal{E}_{\mathrm{pencil},\rho}(\cs) \;\le\; \mathcal{E}_{\mathrm{disc}}(\cs),
+  \label{eq:three_extrema}
+\end{equation}
+where $\mathcal{E}_{\mathrm{disc}}(\cs)$ is the supremum of $R\,\Gamma_s$ over all holomorphic real-response branches satisfying $\ImPart\omega(k)\le|\ImPart k|$ on $|k|<R$ (applied to physical systems by setting $R=R_{\mathrm{phys}}$), $\mathcal{E}_{\mathrm{pencil},\rho}(\cs)$ is the supremum of $R_{\mathrm{phys}}\Gamma_s$ over first-sheet sound branches of causal $\rho$-sectorial linear pencils $kV-iH$ ($V=V^\dagger$, $\|V\|_{\mathrm{op}}\le 1$, $W(H)\subset\{\RePart z\ge 0,\;|\ImPart z|\le\rho\RePart z\}$), and $\mathcal{E}_{\mathrm{QFT}}(\cs)$ is the supremum over unitary relativistic QFTs in thermal equilibrium.
+
+In the boundary moment relaxation of Heller, Serantes, Spali\'nski, and Withers (HSSW)~\cite{Heller:2023jtd}, testing $|\ImPart k|-\ImPart\omega(k)\ge 0$ as $|k|\to R_{\mathrm{phys}}^-$ gives $R_{\mathrm{phys}}\Gamma_s \le \frac{32}{3\pi}-\pi\cs^2$, which approaches $\approx 0.2537>0$ as $\cs\to 1^-$ despite exact luminal rigidity $\mathcal{E}_{\mathrm{disc}}(1)=0$~\cite{Gavassino:2023myj,Heller:2023jtd}. Enforcing~\eqref{eq:microcausality} throughout the \emph{full} disc $|k|<R_{\mathrm{phys}}$ (including interior stability $\ImPart\omega(x)\le 0$ on $x\in(-R_{\mathrm{phys}},R_{\mathrm{phys}})$) reduces $\mathcal{E}_{\mathrm{disc}}$ via a 1D Fenchel--Legendre transform to a $\sech$-convolution strip variational problem~\cite{Whetstone:2026a,Whetstone:2026b} with excess $\Delta_{\mathrm{primal}}(B)\le\Delta_{\mathrm{dual}}(B)$, yielding the two-term stiff-fluid vanishing law
+\begin{equation}
+  \mathcal{E}_{\mathrm{disc}}(1-\delta)
+  = \frac{4}{\pi}\,\delta\ln\frac{1}{\delta} + \frac{4}{\pi}\,\delta\ln\ln\frac{1}{\delta} + O(\delta)
+  \qquad (\delta = 1-\cs\downarrow 0),
+  \label{eq:two_term_prior}
+\end{equation}
+with $\Delta_{\mathrm{primal,dual}}(B)/(Be^{-\frac{\pi}{2}B})$ bracketed asymptotically in $[\frac{4}{\pi}e^{1/3},\,4]\approx[1.7769,\,4.0000]$~\cite{Whetstone:2026b}.
+
+This logarithmic enhancement contrasts with several neighboring physical and operator-theoretic regimes:
+\begin{itemize}
+  \item For \emph{non-dissipative} real dispersion laws ($\omega(x)\in\R$ on $(-R,R)$ with real-response symmetry, hence all even coefficients vanish), Creminelli, Mancini, and McBlain~\cite{Creminelli:2026cmm} (following~\cite{Hui:2025aja}) proved \emph{linear} $O(\delta)$ pinching of all higher odd Taylor coefficients, and Pajer and Salehian~\cite{Pajer:2026ps} established the sharp Markov $L$-moment boundary $a_{2,\max}=\frac{8}{3\pi}(1-\tau^2)^{3/2}$ under $|\ImPart\omega|\le|\ImPart k|$ (cf.~\cite{Krein:1977}); rotating $k\mapsto ik$ transfers this boundary to dissipative modes obeying $|\RePart\omega|\le|\RePart k|$ as $R_{\mathrm{phys}}\Gamma_s\le\frac{16}{3\pi}\cos^3\alpha\le 4\delta$~\cite{Whetstone:2026c}.
+  \item In weakly deformed $(1+1)$d conformal field theories at large central charge and zero frequency, Davison and Delacr\'etaz~\cite{Davison:2024dd} (following~\cite{Delacretaz:2021qqu}) found linear bulk-viscosity scaling $\zeta/s = O(\delta)$ at fixed convergence scale.
+  \item For finite-dimensional polynomial hydrodynamic models $P(\omega,k)=0$ (extending~\cite{Hoult:2023clg,Gavassino:2026prx,Brants:2026uv}), Serantes~\cite{Serantes:2026ser} applied Knese's determinantal representation~\cite{Knese:2019} (see also~\cite{Baran:2026bpww}) to show that covariant stability holds if and only if $P(\omega,k)$ is the spectral curve of a dissipative symmetric-hyperbolic pencil $kV-iH$ with $\|V\|_{\mathrm{op}}\le 1$ and $\RePart H\succeq 0$. For a real parity-invariant two-mode sound sector with $\tau_\star:=\|H_{\mathrm{nh}}^{-1}\|_2$,~\cite[Props.~6(b), 8]{Serantes:2026ser} give $\Gamma_s \le (1-\cs^2)\min\{2\tau_\star, \sum_n \gamma_n/|\Omega_n|^2\}$ and $R_\pm \ge \min\{1,2\cs/\nu\}R_\star$ with $R_\star=(2\nu\tau_\star)^{-1}$. At bounded $R\tau_\star$ this forces $R\Gamma_s = O(\delta)$; exceeding $O(\delta)$ requires $R\tau_\star\to\infty$, while approaching $\frac{4}{\pi}\delta\ln\frac{1}{\delta}$ requires $R\tau_\star \gtrsim \frac{1}{\pi}\ln\frac{1}{\delta}$.
+  \item Recently, Gavassino, Zhou, and Noronha~\cite{Gavassino:2026gzn} introduced the non-normal nilpotent-shift chain $H_\perp = \tau^{-1}(I-S)(I+S)^{-1}$, derived its finite-$N$ memory kernel~\cite[Eq.~(55)]{Gavassino:2026gzn}, and proved the optimal finite-$N$ diffusivity bound $\mathfrak{D}\le N w^2\tau_g$~\cite[Sec.~III.D, Eq.~(34)]{Gavassino:2026gzn}. Our Theorem~\ref{thm:delay_line} adapts a strictly coercive unilateral-shift chain $H_m=\frac{m}{L}(I-S_m)$ to the stiff-fluid sound regime with simultaneous $R_{\mathrm{phys}}=1+o(1)$ control.
+\end{itemize}
+
+\paragraph{Contributions and Novelty Boundary.}
+We determine the previously unresolved normalized strip limit $C_0(\infty)=\frac{32}{\pi e}$ (yielding the sharp three-term law~\eqref{eq:three_term_law}), prove the stiff-sound Kato $\rho$-sectorial exponent law $\mathcal{E}_{\mathrm{pencil},\rho}(1-\delta)\asymp_\rho \delta(\ln\frac{1}{\delta})^{\frac{2}{\pi}\arctan\rho}$, and resolve leading-order $\frac{4}{\pi}\delta\ln\frac{1}{\delta}$ realizability even for causal pencils with real, normal, strictly accretive nonhydrodynamic relaxation blocks. To keep the article self-contained, Section~\ref{sec:strong_duality} recalls the full-disc reformulation, minimax framework, and two-term asymptotics from~\cite{Whetstone:2026a,Whetstone:2026b}, while Section~\ref{sec:linear_nogo} recalls the reversible sound ceiling from~\cite{Whetstone:2026c} and develops the finite-degree algebraic ceiling ($C_N=\Theta(N)$) and explicit supporting constructions (delay-line, normal underdamped, fractional-shift, all-pass $\arctan$-cascade, and finite orthogonal power-dilation witnesses) that establish the three new results above. The full unitary QFT and holographic question for $\mathcal{E}_{\mathrm{QFT}}(1-\delta)$ remains open.
+
+\paragraph{Summary of Main Results.}
+The article is organized around two principal theorems supported by structural, no-go, and realization results (Table~\ref{tab:phase_diagram}):
+\begin{enumerate}
+  \item \textbf{Exact strip constant and three-term asymptotic law (Theorem~\ref{thm:exact_constant}, Sec.~\ref{sec:exact_constant}):} Building on a self-contained full-disc reduction and strip strong duality (Sec.~\ref{sec:strong_duality}, specializing~\cite{Whetstone:2026a,Whetstone:2026b}), we prove that the limit exists without leading-order log-periodic oscillations and equals
+  \begin{equation}
+    C_0(\infty) := \lim_{B\to\infty}\frac{\Delta(B)}{B\,e^{-\frac{\pi}{2}B}} = \frac{32}{\pi e} = 3.747189217556426\ldots,
+    \label{eq:C0_exact}
+  \end{equation}
+  yielding the sharp three-term asymptotic equality for $\mathcal{E}_{\mathrm{disc}}(1-\delta)$ (and hence an asymptotic upper bound for every compatible physical or operator class):
+  \begin{equation}
+    \mathcal{E}_{\mathrm{disc}}(1-\delta)
+    = \frac{4}{\pi}\,\delta\ln\!\left(\frac{32}{\pi\,\delta}\ln\frac{1}{\delta}\right) + o(\delta)
+    = \frac{4}{\pi}\,\delta\ln\frac{1}{\delta}
+      + \frac{4}{\pi}\,\delta\ln\ln\frac{1}{\delta}
+      + \frac{4}{\pi}\ln\!\left(\frac{32}{\pi}\right)\delta + o(\delta),
+    \label{eq:three_term_law}
+  \end{equation}
+  where $\frac{4}{\pi}\ln(\frac{32}{\pi}) = 2.9551966443\ldots$ (the $+1$ from the Legendre saddle cancels $e^{-1}$ in $\frac{32}{\pi e}$ identically). We emphasize that~\eqref{eq:three_term_law} is an asymptotic law, \emph{not} a finite-$\delta$ upper bound: the next saddle correction of the leading-order Legendre surrogate $2\inf_{B\ge 2}[B\delta+C_0Be^{-\frac{\pi}{2}B}]$ is $+\frac{4}{\pi}\delta\frac{\ln L+\ln(32/(\pi e))}{L}>0$, so the three-term expression approaches the leading-order Legendre surrogate from below.
+  \item \textbf{Kato $\rho$-sectorial fractional-logarithmic law and sharp realizations (Theorems~\ref{thm:reversible_nogo}, \ref{thm:fixed_N_nogo}, \ref{thm:kato_phase_diagram}, \ref{thm:delay_line}, \ref{thm:arctan_cascade}, Propositions~\ref{prop:CN_order}, \ref{prop:normal_realization}, and Corollary~\ref{cor:normal_exact_leading}, Secs.~\ref{sec:linear_nogo}--\ref{sec:delay_line}):} Within dissipative symmetric-hyperbolic pencils $kV-iH$ ($V=V^\dagger$, $\|V\|_{\mathrm{op}}\le 1$, $\RePart H\succeq 0$), uniform Kato $\rho$-sectoriality $W(H)\subset\{\RePart z\ge 0,\;|\ImPart z|\le\rho\RePart z\}$ obeys $\mathcal{E}_{\mathrm{pencil},\rho}(1-\delta)\asymp_\rho \delta(\ln\frac{1}{\delta})^{\frac{2}{\pi}\arctan\rho}$ (Theorem~\ref{thm:kato_phase_diagram}), interpolating continuously from the reversible $\rho=0$ ceiling $R_{\mathrm{phys}}\Gamma_s\le 4\delta$ (Theorem~\ref{thm:reversible_nogo}) and fixed-degree algebraic ceiling $R_{\mathrm{phys}}\Gamma_s\le C_N\delta$ with sharp linear order $C_N=\Theta(N)$ (Theorem~\ref{thm:fixed_N_nogo}, Proposition~\ref{prop:CN_order}) up to full $\delta\ln\frac{1}{\delta}$ scaling. Thus \emph{loss of uniform sectorial-angle control ($\rho\to\infty$) together with diverging algebraic degree ($N\to\infty$)} is necessary for full logarithmic enhancement. Crucially, $\rho\to\infty$ does \emph{not} require non-normality of the relaxation block $H$, and the leading constant $\frac{4}{\pi}$ is asymptotically sharp across \emph{both} unrestricted accretive pencils (all-pass $\arctan$-cascade, Theorem~\ref{thm:arctan_cascade}) and causal pencils with a real, normal, strictly accretive nonhydrodynamic relaxation block (via finite orthogonal power dilation, Corollary~\ref{cor:normal_exact_leading}; the full generator $kV-i\mathcal{H}$ is generally nonnormal): $\lim_{\delta\downarrow 0}\mathcal{E}_{\mathrm{normal}}(1-\delta)/(\delta\ln\frac{1}{\delta})=\lim_{\delta\downarrow 0}\mathcal{E}_{\mathrm{pencil},\infty}(1-\delta)/(\delta\ln\frac{1}{\delta})=\frac{4}{\pi}$.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Operator-theoretic stiff-fluid scaling regimes as $\delta=1-\cs\downarrow 0$, with $L:=\ln(1/\delta)$.}
+\label{tab:phase_diagram}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{4.2cm}l@{}}
+\toprule
+Operator / Physical Class & Stiff-Fluid Scaling & Mechanism / Witness & Result \\
+\midrule
+Reversible 1st-sheet ($\rho=0$: $H=H^\dagger\succeq 0$, $\|V\|\le 1$, any $N\le\infty$): linearized Boltzmann \& purely relaxational Stieltjes kernels & $R_{\mathrm{phys}}\Gamma_s \le 4\delta$ & Self-adjoint relaxation realizations; 1+1d RTA cut-scale $O(\delta^{3/2})$; 1-pole Stieltjes $2\delta$ & Thm.~\ref{thm:reversible_nogo} \\
+Fixed finite algebraic degree $N<\infty$ (any causal $P(\omega,k)=0$, normal or non-normal, unbounded $\tau_\star$) & $R_{\mathrm{phys}}\Gamma_s \le C_N\delta$, $C_N=\Theta(N)$ & Julia + projective compactness; Jensen $N$-valency (UB) & Thm.~\ref{thm:fixed_N_nogo}, Prop.~\ref{prop:CN_order} \\
+Uniform Kato $\rho$-sectoriality ($W(H)\subset\{|\arg z|\le\arctan\rho\}$, $0\le\rho<\infty$) & $\mathcal{E}_{\mathrm{pencil},\rho}\asymp_\rho \delta\,L^{\frac{2}{\pi}\arctan\rho}$ & Reentrant-corner harmonic measure (UB) \& fractional shift $H_m=C_m(I-S_m)^\alpha$ (LB) & Thm.~\ref{thm:kato_phase_diagram} \\
+Unbounded sectoriality ($\rho\to\infty$, $N\to\infty$): \emph{normal} underdamped real matrices ($[H,H^T]=0$) & $R_{\mathrm{phys}}\Gamma_s \ge \frac{1}{4}\delta(L+1) = \Omega(\delta L)$ & Halmos-type normal block $H=Y^{-1}$ + Woodbury Rouch\'e ($R_{\mathrm{phys}}\ge\frac{1}{4}$) & Prop.~\ref{prop:normal_realization} \\
+Unbounded sectoriality ($\rho\to\infty$, $N\to\infty$): \emph{non-normal} delay-line chain ($\RePart H_m\succ 0$) & $R_{\mathrm{phys}}\Gamma_s = (1+o(1))\,\delta L$ (asymp.\ $\frac{\pi}{4}\approx 78.5\%$ of $\frac{4}{\pi}\delta L$) & Delay-line pencil $H_m=\frac{m}{L}(I-S_m)$; Arb Rouch\'e $R_{\mathrm{cert}}\Gamma_s/\delta=28.68$ at $N=1601$ & Thm.~\ref{thm:delay_line} \\
+Unrestricted finite dissipative pencils \& pencils with real normal strictly accretive relaxation block ($\rho\to\infty$) & $\lim\mathcal{E}_{\mathrm{normal}}/(\delta L)=\lim\mathcal{E}_{\mathrm{pencil},\infty}/(\delta L)=\frac{4}{\pi}$ & All-pass $\arctan$-cascade $Q_L(s)\approx e^{-\frac{4L}{\pi}\arctan s}$ + finite orthogonal dilation & Thm.~\ref{thm:arctan_cascade}, Cor.~\ref{cor:normal_exact_leading} \\
+Unrestricted full-disc microcausality ($\ImPart\omega(k)\le|\ImPart k|$ on $|k|<R$) & $\frac{4}{\pi}\delta\ln(\frac{32}{\pi\delta}L)+o(\delta)$ (below Legendre surrogate) & Outer phase $\Phi_B' = B+\frac{2}{\pi}(1-z\coth z)$; Clark comb \& Fej\'er certificate & Thm.~\ref{thm:exact_constant} \\
+Unitary relativistic QFT \& holographic black branes & Open (large-$c$ 1+1d CFT: $O(\delta)$; conditional $\mu=0$ KSS forces $R_{\mathrm{phys}}\to 0$) & 2nd-sheet resonances bypass 1st-sheet numerical range; Moore $O(N)$ QFT test bed & Sec.~\ref{sec:qft_holography} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ===========================================================================
+\section{Full-Disc Reduction, Strip Strong Duality, and Support Structure}
+\label{sec:strong_duality}
+
+\subsection{Self-Contained Reduction to the Strip Variational Problem}
+\label{sec:strip_reduction}
+
+To keep the manuscript self-contained (rather than relying solely on the companion preprints~\cite{Whetstone:2026a,Whetstone:2026b}), we first give the complete reduction of~\eqref{eq:microcausality} to the strip variational problem. Rescale to $R_{\mathrm{phys}}=1$ and let $\omega(k) = \sum_{n\ge 0}\alpha_{2n+1}k^{2n+1} + i\sum_{n\ge 1}\beta_{2n}k^{2n}$ ($\alpha_{2n+1},\beta_{2n}\in\R$) be holomorphic on $\D=\{|k|<1\}$, with $\cs=\alpha_1$ and $R_{\mathrm{phys}}\Gamma_s = -2\beta_2$. Let $d\sigma_0(u):=u(1-u^2)^{-1/2}\,du\in\Pprob([0,1])$ (satisfying $\int_0^1 u\,d\sigma_0(u)=\frac{\pi}{4}$ and $\int_0^1 u^2\,d\sigma_0(u)=\frac{2}{3}$), and define the weak-$*$ compact convex set
+\begin{equation}
+  \Aset := \left\{\sigma\in\Pprob([0,1]) \;:\; \int_{[0,1]}\frac{d\sigma(u)-d\sigma_0(u)}{v^2+u^2}\ge 0\quad \forall v>0\right\}.
+  \label{eq:Aset_def}
+\end{equation}
+
+\begin{proposition}[Full-Disc Measure Reduction and Legendre Bridge]
+\label{prop:reduction}
+Let $c_s(\sigma):=\frac{4}{\pi}\int_{[0,1]} u\,d\sigma(u)$ and $R\Gamma_s(\sigma):=\frac{16}{\pi}\int_{[0,1]} u^2\,(d\sigma_0(u)-d\sigma(u))$.
+\begin{enumerate}
+  \item A holomorphic real-response branch $\omega$ on $\D$ satisfies $\ImPart\omega(k)\le|\ImPart k|$ on $\D$ if and only if there exist unique $\sigma\in\Aset$ and signed Borel measure $\rho$ on $[0,1]$ with $|\rho|\le\sigma$ and $\rho(\{0\})=0$ such that
+  \[
+    \beta_{2n} = -\frac{4}{\pi(4n^2-1)} - \frac{4}{\pi}\int_{[0,1]} T_n(1-2u^2)\,d\sigma(u),
+    \qquad
+    \alpha_{2m+1} = \frac{4}{\pi}\int_{[0,1]} \sin\big((2m+1)\arcsin u\big)\,d\rho(u)
+  \]
+  for all $n\ge 1, m\ge 0$ (where $T_n(\cos 2\theta)=\cos 2n\theta$).
+  \item For every $\cs\in[0,1]$, $\mathcal{E}_{\mathrm{disc}}(\cs)=\max\{R\Gamma_s(\sigma) : \sigma\in\Aset,\;c_s(\sigma)=\cs\}$, and for every $\delta=1-\cs\in(0,1)$,
+  \begin{equation}
+    \mathcal{E}_{\mathrm{disc}}(1-\delta) = 2\inf_{B>0}\big[B\delta + \Delta_{\mathrm{primal}}(B)\big],
+    \qquad
+    \Delta_{\mathrm{primal}}(B) := \sup_{\sigma\in\Aset}\int_{[0,1]}\frac{4}{\pi}(Bu-2u^2)\,\big(d\sigma(u)-d\sigma_0(u)\big).
+    \label{eq:legendre_primal}
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)\ Split $\omega=\omega_{\mathrm{odd}}+\omega_{\mathrm{even}}$, where $\omega_{\mathrm{even}}(k)=i\sum_{n\ge 1}\beta_{2n}k^{2n}=:i g_{\mathrm{even}}(k^2)$ with $g_{\mathrm{even}}$ real on $(-1,1)$ and $g_{\mathrm{even}}(0)=0$. By symmetry,~\eqref{eq:microcausality} on $\D$ is equivalent to $\ImPart\omega(\pm k)\le\ImPart k$ on the upper half-disc $\D_+:=\{|k|<1,\;\ImPart k>0\}$. Let $U_{\mathrm{harm}}(re^{i\theta}):=\frac{1}{2\pi}\int_0^{2\pi} P_r(\theta-\psi)|\sin\psi|\,d\psi$ be the harmonic extension of $|\sin\theta|$ to $\D$; by Fourier expansion $|\sin\psi|=\frac{2}{\pi}-\frac{4}{\pi}\sum_{n\ge 1}\frac{\cos 2n\psi}{4n^2-1}$, its restriction to $k=\sqrt{s}$ ($s\in[0,1)$) is
+\[
+  \Phi(s) := U_{\mathrm{harm}}(\sqrt{s})
+  = \frac{2}{\pi}\int_0^{\pi/2}\frac{1-s^2}{(1-s)^2+4s\sin^2\theta}\sin\theta\,d\theta
+  = \frac{2}{\pi} - \frac{4}{\pi}\sum_{n=1}^\infty\frac{s^n}{4n^2-1}.
+\]
+\emph{Necessity:} Because $|\ImPart k|$ is subharmonic on $\D$ and agrees with $U_{\mathrm{harm}}$ on $\partial\D$, $|\ImPart k|\le U_{\mathrm{harm}}(k)$ on $\D$. Thus $u_\pm(k):=U_{\mathrm{harm}}(k)-\ImPart\omega(\pm k)\ge 0$ are positive harmonic functions on $\D$. By Riesz--Herglotz~\cite{Rudin:1987}, $u_\pm(re^{i\theta})=\frac{1}{2\pi}\int_{\T} P_r(\theta-\psi)\,d\mu_\pm(\psi)$ for unique positive Borel measures $\mu_\pm$ on $\T=[0,2\pi)$. Set $\tilde\sigma:=\frac{1}{2}(\mu_++\mu_-)\ge 0$ and $\tilde\rho:=\frac{1}{2}(\mu_--\mu_+)$, so $|\tilde\rho|\le\tilde\sigma$ and $\tilde\sigma(\T)=2\pi U_{\mathrm{harm}}(0)=4$. Pushing forward under $p(\psi)=|\sin\psi|$ via $\sigma:=\frac{1}{4}p_*(\tilde\sigma)\in\Pprob([0,1])$ and $\rho:=\frac{1}{4}p_*(\operatorname{sgn}(\sin\psi)\tilde\rho)$ yields $|\rho|\le\sigma$, $\rho(\{0\})=0$, the displayed Taylor moments, and
+\[
+  g_{\mathrm{even}}(s) = \Phi(s) - \frac{2}{\pi}\int_{[0,1]}\frac{1-s^2}{(1-s)^2+4su^2}\,d\sigma(u) \qquad (s\in[0,1)).
+\]
+For $s\in(0,1)$, setting $v:=\frac{1-s}{2\sqrt{s}}\in(0,\infty)$ gives $(1-s)^2+4su^2=4s(v^2+u^2)$ and $\Phi(s)=\frac{2}{\pi}\frac{1-s^2}{4s}\int_0^1 (v^2+u^2)^{-1}\,d\sigma_0(u)$, so real-axis stability $g_{\mathrm{even}}(s)\le 0$ for all $s\in(0,1)$ is identically equivalent to $\sigma\in\Aset$.
+
+\emph{Sufficiency:} Given $\sigma\in\Aset$ and $|\rho|\le\sigma$ with $\rho(\{0\})=0$, lift $\sigma,\rho$ quadrant-symmetrically to $\tilde\sigma,\tilde\rho$ on $\T$, set $\mu_\pm:=\tilde\sigma\mp\tilde\rho\ge 0$, and form $u_\pm(k)\ge 0$ and $\omega(k)$ via the Taylor moments. On $\D_+$, the harmonic functions $v_\pm(k):=\ImPart k-\ImPart\omega(\pm k)=(\ImPart k-U_{\mathrm{harm}}(k))+u_\pm(k)$ satisfy $\liminf_{k\to\zeta} v_\pm(k)\ge 0$ at every boundary point $\zeta\in\partial\D_+$ (on the upper semicircle $\ImPart k - U_{\mathrm{harm}}(k)\to 0$ while $u_\pm\ge 0$, and on $(-1,1)$ we have $v_\pm(x)=-g_{\mathrm{even}}(x^2)\ge 0$ by $\sigma\in\Aset$). The harmonic minimum principle gives $v_\pm\ge 0$ on $\D_+$, hence~\eqref{eq:microcausality} on $\D$.
+
+(2)\ At $m=0$, $\alpha_1=\frac{4}{\pi}\int_{[0,1]} u\,d\rho\le c_s(\sigma)$ with $\cs=0$ attained by $\rho=0$ and any $\cs\in(0,c_s(\sigma)]$ attained by $\rho=(\cs/c_s(\sigma))\mathbf{1}_{(0,1]}\sigma$. At $n=1$, $T_1(1-2u^2)=1-2u^2$ yields $-2\beta_2=\frac{8}{3\pi}+\frac{8}{\pi}\int_{[0,1]}(1-2u^2)\,d\sigma=\frac{16}{\pi}\int_{[0,1]}(\frac{2}{3}-u^2)\,d\sigma=R\Gamma_s(\sigma)$. Because $\delta_0\in\Aset$ and $\Aset$ is convex, any $\sigma\in\Aset$ with $c_s(\sigma)>\cs$ can be replaced by $\sigma_\theta=(1-\theta)\delta_0+\theta\sigma\in\Aset$ ($\theta=\cs/c_s(\sigma)$), achieving $c_s(\sigma_\theta)=\cs$ and $R\Gamma_s(\sigma_\theta)-R\Gamma_s(\sigma)=(1-\theta)\frac{16}{\pi}\int_{[0,1]}u^2\,d\sigma\ge 0$ (speed saturation). Using $\frac{1}{v^2+u^2}=\frac{1}{v^2}(1-\frac{u^2}{v^2+u^2})$ and Tonelli's theorem $\frac{2}{\pi}\int_0^\infty\frac{u^2}{v^2+u^2}\,dv=u$ gives $1-c_s(\sigma)=\frac{8}{\pi^2}\int_0^\infty\int_{[0,1]}\frac{u^2}{v^2+u^2}(d\sigma_0-d\sigma)\,dv\ge 0$, so $c_s(\sigma)\in[0,1]$ for all $\sigma\in\Aset$. Thus $f(c):=\frac{1}{2}\mathcal{E}_{\mathrm{disc}}(c)$ is finite, concave, and upper semicontinuous on $[0,1]$ with $f(0)=\frac{16}{3\pi}$, $f(1)=0$, and Jensen monotonicity $f(c)\le f(0)-\frac{\pi}{2}c^2$. By Fenchel--Moreau biconjugation, every supergradient $s\in\partial f(\cs)$ for $\cs\in(0,1)$ obeys $B:=-s\ge\frac{f(0)-f(\cs)}{\cs}\ge\frac{\pi}{2}\cs>0$, giving $2f(1-\delta)=2\inf_{B>0}[B\delta+\Delta_{\mathrm{primal}}(B)]$, where
+\[
+  \frac{1}{2}R\Gamma_s(\sigma)-B(1-c_s(\sigma))
+  = \frac{8}{\pi}\int_{[0,1]} u^2\,d(\sigma_0-\sigma) - \frac{4B}{\pi}\int_{[0,1]} u\,d(\sigma_0-\sigma)
+  = \int_{[0,1]}\frac{4}{\pi}(Bu-2u^2)\,d(\sigma-\sigma_0). \qedhere
+\]
+\end{proof}
+
+\paragraph{Conformal Strip Coordinates and Weak-Duality Gap Decomposition.}
+Change variables to $u=\sech\xi$ ($\xi\ge 0$) and $v=\csch\eta$ ($\eta>0$). Introduce the strip Poisson kernel $K(z):=(\pi\cosh z)^{-1}$, the even probability density $w(\xi):=\frac{2}{\pi}\sech^3\xi$ (satisfying $\int_{\R} w(\xi)\,d\xi=1$, $\int_{\R}\cosh\xi\,w(\xi)\,d\xi=\frac{4}{\pi}$, and $\int_{\R} 2\sech\xi\,w(\xi)\,d\xi=\frac{16}{3\pi}$), and the strip profile
+\begin{equation}
+  c(\eta) := 2\,(K*w)(\eta) = \frac{4}{\pi^2}\frac{\sinh(2\eta)-2\eta}{\sinh^3\eta},
+  \qquad c(0) = \frac{16}{3\pi^2} = 2\,(K*w)(0).
+  \label{eq:c_eta_def}
+\end{equation}
+For any $\sigma\in\Aset$, let $p_0:=\sigma(\{0\})\ge 0$ and define the finite even positive Borel measure $\lambda$ on $\R$ by $\int_{\R} a(\xi)\,d\lambda(\xi) := \frac{2}{\pi}\int_{(0,1]} u[a(\arsech u)+a(-\arsech u)]\,d\sigma(u)$ for bounded continuous $a$. Then $\int_{\R}\cosh\xi\,d\lambda(\xi) = \frac{4}{\pi}(1-p_0)$ (note $d\lambda_0(\xi)=w(\xi)\,d\xi$ for $\sigma_0$), and the Stieltjes constraint $\sigma\in\Aset$ at $v=\csch\eta$ reads equivalently
+\begin{equation}
+  2\,\big(K*(w\,dx-\lambda)\big)(\eta) = c(\eta) - (K*\lambda)(\eta) - (K*\lambda)(-\eta) \ge 0 \qquad \forall\eta>0.
+  \label{eq:strip_stieltjes}
+\end{equation}
+The strip dual problem is
+\begin{equation}
+  \Delta_{\mathrm{dual}}(B) := \inf_{\substack{r_0\ge 0,\;\mu\ge 0\text{ even on }\R\setminus\{0\}\\ h(\xi)\ge 0\;\forall\xi\in\R,\;\int_{\R} h w < \infty}} \int_{\R} h(\xi)\,w(\xi)\,d\xi,
+  \qquad
+  h(\xi) := \frac{2}{\pi}r_0\cosh\xi + (K*\mu)(\xi) - B + \frac{2}{\cosh\xi}.
+  \label{eq:strip_dual}
+\end{equation}
+(Writing $\mu=\mu_++\mu_-$ with $\mu_+$ restricted to $(0,\infty)$, $\int_{\R}(K*\mu)w = \int_{(0,\infty)} c(\eta)\,d\mu_+(\eta)<\infty$ whenever $\int_{\R} h w<\infty$.) For \emph{any} primal $\sigma\in\Aset$ (with associated even strip measure $\lambda$ and $p_0=\sigma(\{0\})$) and \emph{any} dual feasible pair $(r_0,\mu)$ with $\int_{\R} h w<\infty$, Tonelli's theorem and the strip identities $\int_{\R}(2\sech\xi-B)\,d(\lambda-w\,dx) = \int_{[0,1]}\frac{4}{\pi}(Bu-2u^2)\,d(\sigma_0-\sigma)$ and $\int_{\R}\frac{2}{\pi}r_0\cosh\xi\,d(w\,dx-\lambda)=\frac{8r_0}{\pi^2}p_0$ give the exact three-term nonnegative duality gap identity:
+\begin{equation}
+  \int_{\R} h(\xi)\,w(\xi)\,d\xi - \int_{[0,1]}\frac{4}{\pi}(Bu-2u^2)\,d(\sigma-\sigma_0)
+  = \int_{\R} h(\xi)\,d\lambda(\xi) + \frac{8r_0}{\pi^2}\sigma(\{0\}) + \int_{(0,\infty)} 2\big(K*(w\,dx-\lambda)\big)(\eta)\,d\mu_+(\eta) \ge 0.
+  \label{eq:gap_decomp}
+\end{equation}
+Equation~\eqref{eq:gap_decomp} proves unconditional weak duality $\Delta_{\mathrm{primal}}(B)\le\Delta_{\mathrm{dual}}(B)$ and complementary slackness for arbitrary (possibly infinite) Borel dual measures $\mu$ with $\int_{\R} h w < \infty$.
+
+\subsection{Theorem~\ref{thm:strong_duality}: Strip Strong Duality and Finite-Discrete Dual Density}
+
+Specializing the continuum Kneser--Fan--Sion minimax framework of~\cite[Theorem~4.1]{Whetstone:2026a} to fixed $B>0$ in strip coordinates gives finite-discrete dual density directly:
+
+\begin{theorem}[Strip Strong Duality and Finite-Discrete Dual Density]
+\label{thm:strong_duality}
+For every $B>0$,
+\begin{equation}
+  \Delta_{\mathrm{primal}}(B)
+  = \Delta_{\mathrm{dual}}(B)
+  = \inf_{\substack{r_0\ge 0,\;\mu=\sum_{k=1}^M w_k(\delta_{\eta_k}+\delta_{-\eta_k})\\ M\in\N_0,\;w_k\ge 0,\;\eta_k>0,\;h(\xi)\ge 0\;\forall\xi\in\R}}
+    \int_{\R} h(\xi)\,w(\xi)\,d\xi.
+  \label{eq:strong_duality}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Equip $\Pprob([0,1])$ with the weak-$*$ topology (compact and convex by Banach--Alaoglu~\cite{Rudin:1987}), and let $\mathcal{C} := \{\nu = \sum_{k=1}^M \alpha_k\delta_{v_k} : M\in\N_0,\;\alpha_k\ge 0,\;v_k>0\}$ be the convex cone of finitely supported nonnegative measures on $(0,\infty)$. Define the separately affine Lagrangian $L:\Pprob([0,1])\times\mathcal{C}\to\R$ by
+\[
+  L(\sigma,\nu) := \int_{[0,1]} g_\nu(u)\,\big(d\sigma(u)-d\sigma_0(u)\big),
+  \qquad
+  g_\nu(u) := \frac{4}{\pi}(Bu-2u^2) + \sum_{k=1}^M\frac{\alpha_k}{v_k^2+u^2}.
+\]
+Because each $v_k>0$, $g_\nu\in C([0,1])$, so $\sigma\mapsto L(\sigma,\nu)$ is weak-$*$ continuous and affine on the compact convex set $\Pprob([0,1])$, while $\nu\mapsto L(\sigma,\nu)$ is affine on the convex cone $\mathcal{C}$. By the Kneser--Fan--Sion minimax theorem~\cite{Kneser:1952,Fan:1953,Sion:1958},
+\begin{equation}
+  \sup_{\sigma\in\Pprob([0,1])}\inf_{\nu\in\mathcal{C}} L(\sigma,\nu)
+  = \inf_{\nu\in\mathcal{C}}\sup_{\sigma\in\Pprob([0,1])} L(\sigma,\nu).
+  \label{eq:minimax_eq}
+\end{equation}
+On the left-hand side, $\inf_{\nu\in\mathcal{C}} L(\sigma,\nu)$ equals $\int \frac{4}{\pi}(Bu-2u^2)(d\sigma-d\sigma_0)$ if $\sigma\in\Aset$ and $-\infty$ if $\sigma\notin\Aset$, so the left-hand side equals $\Delta_{\mathrm{primal}}(B)$. On the right-hand side, setting $M_\nu:=\max_{u\in[0,1]} g_\nu(u)$, substituting $u=\sech\xi$ and $v_k=\csch\eta_k$ ($\eta_k>0$), and using
+\[
+  \frac{1}{v_k^2}-\frac{1}{v_k^2+u^2}
+  = \frac{\sinh^4\eta_k}{\cosh^2\xi+\sinh^2\eta_k}
+  = \frac{\sinh^4\eta_k\,\sech\xi}{\cosh\eta_k}\cdot\frac{\sech(\xi-\eta_k)+\sech(\xi+\eta_k)}{2},
+\]
+we define $r_0 := \frac{\pi^2}{8}(M_\nu-g_\nu(0))\ge 0$, $w_k := \frac{\pi^2\alpha_k\sinh^4\eta_k}{8\cosh\eta_k}\ge 0$, and $\mu := \sum_{k=1}^M w_k(\delta_{\eta_k}+\delta_{-\eta_k})$. Direct substitution yields $h(\xi) = \frac{\pi}{4}\cosh\xi\,(M_\nu - g_\nu(\sech\xi))\ge 0$ for all $\xi\in\R$ and $\sup_{\sigma} L(\sigma,\nu) = \int_{\R} h(\xi)\,w(\xi)\,d\xi$. Combining~\eqref{eq:minimax_eq} with weak duality~\eqref{eq:gap_decomp} establishes~\eqref{eq:strong_duality}.
+\end{proof}
+
+\subsection{Proposition~\ref{prop:infinite_support}: Primal Support Accumulation and Dual Non-Attainment with \texorpdfstring{$r_0>0$}{r0 > 0}}
+
+\begin{proposition}[Support Accumulation, Zero Origin Atom, and Dual Non-Attainment]
+\label{prop:infinite_support}
+\begin{enumerate}
+  \item Every feasible measure $\sigma\in\Aset$ satisfies $0\in\supp(\sigma)$.
+  \item For every $B>0$, every primal maximizer $\sigma_*\in\Aset$ attaining $\Delta_{\mathrm{primal}}(B)$ obeys $\sigma_*(\{0\})=0$; combined with~(1), no finitely supported measure on $[0,1]$ attains $\Delta_{\mathrm{primal}}(B)$.
+  \item For every $B>0$, no dual feasible pair $(r_0,\mu)$ with $r_0>0$ and $\int_{\R} h w<\infty$ attains $\Delta_{\mathrm{dual}}(B)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)\ Substituting $y=\sqrt{1-t^2}$ evaluates the reference Stieltjes integral exactly as
+\begin{equation}
+  \int_0^1 \frac{d\sigma_0(t)}{v^2+t^2}
+  = \int_0^1 \frac{dy}{v^2 + 1 - y^2}
+  = \frac{\artanh\!\big(1/\sqrt{1+v^2}\big)}{\sqrt{1+v^2}}
+  = \ln\frac{2}{v} + O(v^2\ln v) \longrightarrow +\infty \qquad (v\downarrow 0).
+  \label{eq:ref_stieltjes_exact}
+\end{equation}
+If $\supp(\sigma)\subset[\delta_0,1]$ for some $\delta_0>0$, then $\int_{[0,1]}(v^2+t^2)^{-1}\,d\sigma(t)\le \delta_0^{-2}<\infty$ as $v\downarrow 0$, violating $\sigma\in\Aset$ for small $v$. Thus $0\in\supp(\sigma)$ for every $\sigma\in\Aset$. (In strip variables, defining $d\tau(\xi)$ on $[0,\infty)$ by $d\sigma(\sech\xi)=\frac{\pi}{4}\cosh\xi\,d\tau(\xi)$, for any $\sigma$ with $\sigma(\{0\})=0$ and $\supp(\sigma)\subset[\sech\Xi,1]$, expanding~\eqref{eq:strip_stieltjes} gives $2(K*(w\,dx-\lambda))(\eta) = [\frac{4}{\pi}\int_0^\Xi\cosh(3\xi)\,d\tau(\xi)+\frac{48}{\pi^2}-\frac{64}{\pi^2}\eta]e^{-3\eta}+O(\eta e^{-5\eta})<0$ for large $\eta$.)
+
+(2)\ Suppose a maximizer $\sigma\in\Aset$ has an atom $\varepsilon_0:=\sigma(\{0\})>0$. Write $S_\rho(v):=\int_{[0,1]}\frac{d\rho(t)-d\sigma_0(t)}{v^2+t^2}$. By~\eqref{eq:ref_stieltjes_exact}, $\int_0^1 (v^2+t^2)^{-1}\,d\sigma_0(t) = O(\ln\frac{1}{v}) = o(v^{-2})$ as $v\downarrow 0$, whereas $\int_{[0,1]}(v^2+t^2)^{-1}\,d\sigma(t)\ge\frac{\varepsilon_0}{v^2}$; hence there exists $v_0>0$ with $S_\sigma(v)\ge\frac{\varepsilon_0}{2v^2}$ for all $v\in(0,v_0]$. Meanwhile, for all $v>0$, $S_{\delta_0}(v) = \int_0^1\frac{t^2}{v^2(v^2+t^2)}\,d\sigma_0(t)\ge\frac{2}{3v^2(v^2+1)}$. Set $C:=\frac{3(v_0^2+1)\varepsilon_0}{8v_0^2}>0$ and, for small $u\in(0,1)$ with $Cu^2<\frac{\varepsilon_0}{4}$, form $\sigma_u := (1-Cu^2)\sigma + (Cu^2-\frac{\varepsilon_0}{4})\delta_0 + \frac{\varepsilon_0}{4}\delta_u \in \Pprob([0,1])$. Using $S_{\delta_u}(v)-S_{\delta_0}(v)=-\frac{u^2}{v^2(v^2+u^2)}$: on $(0,v_0]$, $S_{\sigma_u}(v)\ge (1-Cu^2)\frac{\varepsilon_0}{2v^2}-\frac{\varepsilon_0}{4v^2}>0$ once $Cu^2<\frac{1}{2}$; on $(v_0,\infty)$, $S_{\sigma_u}(v)\ge\frac{u^2}{4v^2}[\frac{\varepsilon_0(v_0^2+1)}{v_0^2(v^2+1)}-\frac{\varepsilon_0}{v^2}]>0$. Thus $\sigma_u\in\Aset$, yet the primal objective changes by $+\frac{\varepsilon_0 B}{\pi}u + O(u^2)>0$ for small $u>0$, contradicting optimality. Hence $\sigma_*(\{0\})=0$.
+
+(3)\ Suppose $(r_0,\mu)$ with $r_0>0$ and $\int_{\R} h w<\infty$ attains $\Delta_{\mathrm{dual}}(B)=\Delta_{\mathrm{primal}}(B)$, and let $\sigma_*\in\Aset$ be any primal maximizer (existing by weak-$*$ compactness) with strip measure $\lambda_*$. By~\eqref{eq:gap_decomp}, the vanishing duality gap forces $\int_{\R} h(\xi)\,d\lambda_*(\xi)=0$. Since $r_0>0$ and $K*\mu\ge 0$, there exists $\Xi_0<\infty$ with $h(\xi)\ge\frac{1}{\pi}r_0\cosh\xi > 0$ for all $|\xi|\ge\Xi_0$, forcing $\lambda_*(\{|\xi|\ge\Xi_0\})=0$ and hence $\sigma_*((0,\sech\Xi_0))=0$. Together with $\sigma_*(\{0\})=0$ from~(2), this contradicts $0\in\supp(\sigma_*)$.
+\end{proof}
+
+\paragraph{Finite-$B$ Arb Taylor-Model Feasibility Certification.}
+By Proposition~\ref{prop:infinite_support}, a finitely supported primal KKT measure must retain a tiny boundary mass $\varepsilon$ at $u=0$ to be globally feasible on $[0,\infty)$. Given a 50-digit Arb KKT solution $(r_0,\{w_k,\eta_k\}_{k=1}^M,\{p_j,\xi_j\}_{j=0}^M)$, rescaling $p_j\mapsto p_j^{\mathrm{sc}}$ so that the exact Arb mass deficit $\varepsilon_{\mathrm{def}}:=1-\frac{\pi}{4}\sum_j p_j^{\mathrm{sc}}\cosh\xi_j$ satisfies $\varepsilon_{\mathrm{def}} > 4\eta_0 e^{-2\eta_0}$ ($\eta_0\ge\max(\max_j\xi_j+2,10)$) guarantees $g_\varepsilon(\eta)/c(\eta) > \varepsilon_{\mathrm{def}} - 4\eta_0 e^{-2\eta_0} > 0$ analytically for all $\eta\ge\eta_0$. Adding $\Delta r_0 = 10^{-10}Be^{-\frac{\pi}{2}B}$ lifts $h(\xi)$ strictly above $0$ on $[0,\infty)$. In \code{scripts/verify.py} (Check~2), an order-12 \code{flint.arb\_series} Taylor-model covering certifies $h(\xi)>0$ and $g_\varepsilon(\eta)>0$ on all of $[0,\infty)$ at $B=6,8,10,12,14$, combining the compact interval minimum with the quantitative tail lower bound (Table~\ref{tab:strong_duality}, outward-rounded to 8 decimals).
+
+\begin{table}[t]
+\centering
+\caption{50-digit Arb Taylor-model certified finite-$B$ dual upper bounds and $\varepsilon$-regularized primal lower bounds (\texttt{scripts/verify.py}, Check~2). Every displayed bound is outward-rounded purely in Arb (UBs and gaps rounded strictly up; LBs rounded strictly down); numbers in parentheses count Arb subintervals covering $[0,\xi_{\mathrm{safe}}]$ and $[0,\eta_0]$, combined with quantitative analytic tail lower bounds on the unbounded tails.}
+\label{tab:strong_duality}
+\small
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$B$ & $M$ & $C_0^{\mathrm{dual,UB}}(B)$ & $C_0^{\mathrm{primal,LB}}(B)$ & Gap UB & $\min_{\xi\ge 0} h$ LB (ints) & $\min_{\eta\ge 0} g_\varepsilon/c$ LB (ints) & $\varepsilon_{\mathrm{reg}}$ \\
+\midrule
+$6$  & $6$  & $3.74753804$ & $3.74753803$ & $8.11\times 10^{-11}$ & $+3.43\times 10^{-14}$ ($150$) & $+5.14\times 10^{-19}$ ($135$) & $1.00\times 10^{-18}$ \\
+$8$  & $9$  & $3.74720432$ & $3.74720431$ & $8.22\times 10^{-11}$ & $+1.89\times 10^{-15}$ ($154$) & $+1.03\times 10^{-18}$ ($128$) & $4.92\times 10^{-18}$ \\
+$10$ & $14$ & $3.74718988$ & $3.74718987$ & $8.67\times 10^{-11}$ & $+1.00\times 10^{-16}$ ($160$) & $+5.08\times 10^{-19}$ ($162$) & $1.00\times 10^{-18}$ \\
+$12$ & $20$ & $3.74718925$ & $3.74718923$ & $1.34\times 10^{-8}$  & $+5.12\times 10^{-18}$ ($178$) & $+4.94\times 10^{-17}$ ($168$) & $1.00\times 10^{-16}$ \\
+$14$ & $27$ & $3.74718922$ & $3.74718890$ & $3.16\times 10^{-7}$  & $+2.56\times 10^{-19}$ ($226$) & $+4.39\times 10^{-18}$ ($232$) & $1.00\times 10^{-16}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Lemma~\ref{lem:primal_admissibility}: Holomorphic Strip Primal Admissibility}
+
+\begin{lemma}[Strip Holomorphic Primal Admissibility]
+\label{lem:primal_admissibility}
+Let $\phi$ be an even function holomorphic on an open neighborhood of the closed strip $\{|\ImPart z|\le\frac{\pi}{2}\}$ (or holomorphic on $|\ImPart z|<\frac{\pi}{2}$ and continuous up to $|\ImPart z|=\frac{\pi}{2}$) satisfying:
+\begin{enumerate}
+  \item $\phi(x)\ge 0$ for all $x\in\R$ and $\int_{\R}\phi(x)\,dx < \infty$;
+  \item uniform strip decay $\sup_{|y|\le\pi/2}\cosh x\,|\phi(x+iy)|\to 0$ as $|x|\to\infty$ and $\int_{\R}\cosh x\,|\phi(x+i\frac{\pi}{2})|\,dx<\infty$;
+  \item upper-boundary bound $\RePart\phi(x+i\frac{\pi}{2})\le w(x)=\frac{2}{\pi}\sech^3 x$ for all $x\in\R$.
+\end{enumerate}
+Then the even boundary density $\rho(x):=w(x)-\RePart\phi(x+i\frac{\pi}{2})\ge 0$ defines an admissible primal probability measure $d\sigma(\sech\xi):=\frac{\pi}{2}\cosh\xi\,\rho(\xi)\,d\xi$ on $[0,1]$ belonging to $\Aset$, and
+\begin{equation}
+  \Delta_{\mathrm{primal}}(B) \ge 2\pi\,\phi(0) - B\int_{\R}\phi(x)\,dx.
+  \label{eq:primal_admissibility}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $\phi$ is even and real on $\R$, Schwarz reflection gives $\phi(x-i\frac{\pi}{2})=\overline{\phi(x+i\frac{\pi}{2})}$.
+
+(i)\ \emph{Probability normalization.} Integrate $\phi(z)\sinh z$ around $[-R,R]\times[-\frac{\pi}{2},\frac{\pi}{2}]$. The vertical sides vanish as $R\to\infty$ by hypothesis~(2) since $|\sinh(\pm R+iy)|\le\cosh R$. Since $\sinh(x\pm i\frac{\pi}{2})=\pm i\cosh x$, Cauchy's theorem yields $0 = 2i\int_{\R}\cosh x\,\RePart\phi(x+i\frac{\pi}{2})\,dx$, so $\int_0^\infty\frac{\pi}{2}\cosh\xi\,\rho(\xi)\,d\xi = \int_0^1 d\sigma_0(u) = 1$ and $\sigma\in\Pprob([0,1])$.
+
+(ii)\ \emph{Stieltjes feasibility.} Fix $\eta\in\R$ and integrate $\frac{\phi(z)}{\pi\sinh(\eta-z)}$ around $[-R,R]\times[-\frac{\pi}{2},\frac{\pi}{2}]$, which encloses a single simple pole at $z=\eta$ of residue $-\frac{1}{\pi}\phi(\eta)$. As $R\to\infty$, the vertical sides vanish by hypothesis~(2) since $|\sinh(\eta\mp R-iy)|\ge\sinh(R-|\eta|)$. Since $\sinh(\eta-(x\pm i\frac{\pi}{2}))=\mp i\cosh(\eta-x)$, the residue theorem yields $\big(K*\RePart\phi(\cdot+i\frac{\pi}{2})\big)(\eta) = \phi(\eta)\ge 0$ for all $\eta\in\R$. Because $d\lambda = \rho\,dx = w\,dx - \RePart\phi(\cdot+i\frac{\pi}{2})\,dx$,~\eqref{eq:strip_stieltjes} evaluates to $2(K*(w\,dx-\lambda))(\eta) = 2\phi(\eta)\ge 0$ (equivalently $S_\sigma(\csch\eta)=\frac{\pi^2\sinh^4\eta}{4\cosh\eta}\phi(\eta)\ge 0$), proving $\sigma\in\Aset$.
+
+(iii)\ \emph{Objective evaluation.} In strip variables, $\int_{[0,1]}\frac{4}{\pi}(Bu-2u^2)\,d(\sigma-\sigma_0) = \int_{\R}(-B+2\sech\xi)\RePart\phi(\xi+i\frac{\pi}{2})\,d\xi$. Integrating $\phi(z)$ around $[-R,R]\times[0,\frac{\pi}{2}]$ gives $\int_{\R}\RePart\phi(\xi+i\frac{\pi}{2})\,d\xi=\int_{\R}\phi(x)\,dx$, while~(ii) at $\eta=0$ gives $\int_{\R} 2\sech\xi\,\RePart\phi(\xi+i\frac{\pi}{2})\,d\xi = 2\pi\phi(0)$, establishing~\eqref{eq:primal_admissibility}.
+\end{proof}
+
+% ===========================================================================
+\section{Canonical Strip Outer Phase and Exact Limit \texorpdfstring{$C_0(\infty) = \frac{32}{\pi e}$}{C0 = 32/(pi e)}}
+\label{sec:exact_constant}
+
+\begin{theorem}[Exact Stiff-Fluid Constant and Three-Term Asymptotic Law]
+\label{thm:exact_constant}
+Let $\Delta(B):=\Delta_{\mathrm{primal}}(B)=\Delta_{\mathrm{dual}}(B)$. Then the limit exists and equals
+\begin{equation}
+  \lim_{B\to\infty}\frac{\Delta(B)}{B\,e^{-\frac{\pi}{2}B}} = \frac{32}{\pi e} = 3.747189217556426284\ldots
+  \label{eq:thm2_C0}
+\end{equation}
+Consequently, as $\delta=1-\cs\downarrow 0$, the full-disc analytic extremum satisfies the sharp three-term asymptotic equality (which serves as an asymptotic upper bound for every compatible physical or operator class, $\mathcal{E}_{\mathrm{QFT}}, \mathcal{E}_{\mathrm{pencil},\rho} \le \mathcal{E}_{\mathrm{disc}}$):
+\begin{equation}
+  \mathcal{E}_{\mathrm{disc}}(1-\delta)
+  = \frac{4}{\pi}\,\delta\ln\!\left(\frac{32}{\pi\,\delta}\ln\frac{1}{\delta}\right) + o(\delta)
+  = \frac{4}{\pi}\,\delta\ln\frac{1}{\delta}
+    + \frac{4}{\pi}\,\delta\ln\ln\frac{1}{\delta}
+    + \frac{4}{\pi}\ln\!\left(\frac{32}{\pi}\right)\delta + o(\delta).
+  \label{eq:thm2_sound}
+\end{equation}
+\end{theorem}
+
+\subsection{The Canonical Strip Outer Phase}
+\label{sec:outer_phase}
+
+Set $a:=\frac{\pi}{2}$, $d:=\frac{2(1-\ln 2)}{\pi}$, and $t_*:=e^{-a(B+d)}=\frac{2}{e}e^{-\frac{\pi}{2}B}$. The key structural fact missed by constant-frequency comb and Fej\'er ans\"atze is that the extremal strip phase is \emph{nonlinear}: it is the boundary phase of the zero-free holomorphic outer function $q(z)=e^{i\Phi_B(z)}$ on the strip $0<\ImPart z<\frac{\pi}{2}$ uniquely determined by
+\begin{equation}
+  |q(x)| = 1, \qquad \left|q\!\left(x+i\tfrac{\pi}{2}\right)\right| = t_*\cosh x, \qquad q(0)=1, \qquad q(-\bar z)=\overline{q(z)}, \qquad \Phi_B'(0)=B.
+  \label{eq:outer_q_def}
+\end{equation}
+Explicitly, its derivative has the closed-form meromorphic expression
+\begin{equation}
+  \Phi_B'(z) = B + \frac{2}{\pi}\big(1 - z\coth z\big),
+  \qquad
+  \Phi_B(z) = Bz + \psi(z),
+  \qquad
+  \psi(z) := \frac{2}{\pi}\int_0^z (1 - s\coth s)\,ds,
+  \label{eq:PhiB_closed}
+\end{equation}
+which for $\RePart z>0$ evaluates in closed form via the dilogarithm as $\Phi_B(z) = (B+\frac{2}{\pi})z - \frac{2}{\pi}[\frac{z^2}{2} + z\ln(1-e^{-2z}) - \frac{1}{2}\Li_2(e^{-2z}) + \frac{\pi^2}{12}]$. Note that $\psi(-z)=-\psi(z)$ and $\psi(z)=-\frac{2}{9\pi}z^3+O(z^5)$ as $z\to 0$. Along $z=x+i\frac{\pi}{2}$, since $(s+i\frac{\pi}{2})\coth(s+i\frac{\pi}{2})=(s+i\frac{\pi}{2})\tanh s$ and $\int_0^{\pi/2}(1-y\cot y)\,dy=\frac{\pi}{2}(1-\ln 2)$, we obtain identically
+\begin{equation}
+  \RePart\Phi_B\!\left(x+i\tfrac{\pi}{2}\right) = Bx + \frac{2}{\pi}\int_0^x(1-s\tanh s)\,ds =: \Psi_B(x),
+  \qquad
+  \ImPart\Phi_B\!\left(x+i\tfrac{\pi}{2}\right) = \frac{\pi}{2}B + 1 - \ln(2\cosh x),
+  \label{eq:PhiB_top}
+\end{equation}
+so $|q(x+i\frac{\pi}{2})| = \frac{2}{e}e^{-\frac{\pi}{2}B}\cosh x = t_*\cosh x$. Equivalently, in strip Poisson-integral form with $\lambda = -a^{-1}\ln t$, Cauchy--Riemann gives $\theta'(0) = \lambda - \frac{1}{\pi}\int_{\R}\frac{\ln\cosh s}{\cosh^2 s}\,ds = \lambda - d$, so $\theta'(0)=B$ selects $t = t_* = \frac{2}{e}e^{-\frac{\pi}{2}B}$ uniquely.
+
+\subsection{Proof of Primal Lower Bound (\texorpdfstring{$\liminf \ge \frac{32}{\pi e}$}{liminf >= 32/(pi e)})}
+
+Define the boundary-unimodular variable $A(z)$ and its real-axis Schwarz reflection $A^\sharp(z)$:
+\[
+  A(z) := \frac{i t_*\sinh z}{q(z)}, \qquad A^\sharp(z) := -i t_*\sinh z\,q(z).
+\]
+On $\R$, $A^\sharp(x)=\overline{A(x)}$. On $z=x+i\frac{\pi}{2}$, putting $m(x):=t_*\cosh x=|q(x+i\frac{\pi}{2})|$ gives $A(x+i\frac{\pi}{2})=-m(x)/q(x+i\frac{\pi}{2})$ with $|A(x+i\frac{\pi}{2})|=1$ identically, while $|A^\sharp(x+i\frac{\pi}{2})|=m(x)^2$. For integer $n\ge 2$ and cutoff $L>0$, let $T_n(\zeta):=\sum_{j=0}^{n-1}(1-\frac{j}{n})\zeta^j$ be the one-sided Fej\'er polynomial and define
+\begin{equation}
+  \phi_{n,L}(z) := \frac{4t_*}{\pi}\,e^{-z^2/L^2}\,\frac{2-q(z)-q(z)^{-1}}{\sinh^2 z}\,T_n(A(z))\,T_n(A^\sharp(z)).
+  \label{eq:fejer_cert}
+\end{equation}
+
+\begin{proof}[Proof of $\liminf_{B\to\infty}\Delta(B)/(Be^{-\frac{\pi}{2}B})\ge \frac{32}{\pi e}$]
+1.\ \emph{Holomorphicity, decay, and real-axis nonnegativity.} Because $q(0)=1$ and $\Phi_B'(0)=B$, $2-q(z)-q(z)^{-1}=B^2z^2+O(z^4)$ cancels $\sinh^2 z$ at $z=0$; since $\coth z$ has no poles in $0<|\ImPart z|<\pi$, $q$ extends holomorphically across $|\ImPart z|=\frac{\pi}{2}$, so $\phi_{n,L}$ is even and holomorphic on an open neighborhood of $|\ImPart z|\le\frac{\pi}{2}$ with $\phi_{n,L}(0)=\frac{4t_*}{\pi}B^2$. Because $|q(x+iy)|^{\pm 1}\le C_B e^{|x|}$ on $|\ImPart z|\le\frac{\pi}{2}$, $e^{-z^2/L^2}$ enforces hypothesis~(2) of Lemma~\ref{lem:primal_admissibility}. On $\R$,
+\[
+  \phi_{n,L}(x) = \frac{8t_*}{\pi}\,e^{-x^2/L^2}\,\frac{1-\cos(Bx+\psi(x))}{\sinh^2 x}\,\big|T_n(A(x))\big|^2 \ge 0.
+\]
+2.\ \emph{Upper-boundary feasibility.} On $z=x+i\frac{\pi}{2}$, since $\sinh(x+i\frac{\pi}{2})=i\cosh x$ and $w(x)=\frac{2}{\pi}\sech^3 x$,
+\[
+  \frac{\phi_{n,L}(x+i\frac{\pi}{2})}{w(x)}
+  = e^{-(x+i\frac{\pi}{2})^2/L^2}\,\big(-2A - 4m + 2mq\big)\,T_n(A)\,T_n(A^\sharp)
+  = -2\,e^{-(x+i\frac{\pi}{2})^2/L^2}\,A\,T_n(A) + o_{B\to\infty}(1)
+\]
+uniformly on $\R$ for fixed $(n,L)$ (since every term $m(x)^j e^{-x^2/L^2}$ with $j\ge 1$ vanishes uniformly as $B\to\infty$). Nonnegativity of the Fej\'er kernel $F_{n+1}(s):=1+2\sum_{k=1}^n(1-\frac{k}{n+1})\cos(ks)\ge 0$ gives $-2\RePart[AT_n(A)]=\frac{n+1}{n}(1-F_{n+1}(\arg A))\le 1+\frac{1}{n}$, while $\sup_{x\in\R} e^{-x^2/L^2}|\sin(\pi x/L^2)|=O(L^{-1})$ and $|AT_n(A)|\le\frac{n+1}{2}$ yield
+\[
+  M_{n,L}(B) := \sup_{x\in\R}\frac{\RePart\phi_{n,L}(x+i\frac{\pi}{2})}{w(x)} \le 1 + \frac{1}{n} + O_n(L^{-1}) + o_B(1).
+\]
+Thus $\tilde\phi_{n,L}:=\phi_{n,L}/\max(1,M_{n,L}(B))$ satisfies all hypotheses of Lemma~\ref{lem:primal_admissibility}.
+
+3.\ \emph{Objective evaluation.} Write $|T_n(A(x))|^2 = 1 + \sum_{j=1}^{2n-2} a_j(x)$ with $|a_j(x)|\le C_n |A(x)|^j = C_n t_*^j |\sinh x|^j$. Split the error integral $E_B:=\int_{\R} e^{-x^2/L^2}\frac{1-\cos(Bx+\psi(x))}{\sinh^2 x}(|T_n(A(x))|^2-1)\,dx$ at $|x|=1$: on $|x|\le 1$, $|A(x)|\le C t_*|x|$ and $1-\cos(Bx+\psi(x))\le C\min(B^2x^2,1)$, giving $\int_{|x|\le 1}\frac{1-\cos(Bx+\psi(x))}{\sinh^2 x}|x|\,dx = O(\ln B)$ and hence a contribution $O_n(t_*\ln B) = o_B(1)$; on $|x|\ge 1$, the Gaussian $e^{-x^2/L^2}$ dominates every power $|\sinh x|^j$ ($1\le j\le 2n-2$), contributing $O_{n,L}(t_*) = o_B(1)$. For the main term, $\int_{\R}\frac{1-\cos Bx}{x^2}\,dx=\pi B$, $\int_{\R}(\frac{1}{\sinh^2 x}-\frac{1}{x^2})\,dx=-2$, and Riemann--Lebesgue on $\frac{e^{i\psi(x)}-1}{\sinh^2 x}\in L^1(\R)$ (as $\psi(x)=O(x^3)$ at $0$) yield $\int_{\R}\phi_{n,L}(x)\,dx = \frac{8t_*}{\pi}(\pi B - 2 + O(L^{-2}) + o_B(1))$. The $B^2 t_*$ terms cancel identically:
+\[
+  2\pi\phi_{n,L}(0) - B\int_{\R}\phi_{n,L}(x)\,dx
+  = 8t_*B^2 - \frac{8t_*B}{\pi}\big(\pi B - 2 + O(L^{-2}) + o_B(1)\big)
+  = \frac{16}{\pi}Bt_*\big(1 + O(L^{-2}) + o_B(1)\big).
+\]
+Applying Lemma~\ref{lem:primal_admissibility} to $\tilde\phi_{n,L}$ and taking $B\to\infty$, then $L\to\infty$, then $n\to\infty$ gives $\liminf_{B\to\infty}\Delta(B)/(Be^{-\frac{\pi}{2}B})\ge \frac{16}{\pi}\cdot\frac{2}{e}=\frac{32}{\pi e}$.
+\end{proof}
+
+\subsection{Proof of Dual Upper Bound (\texorpdfstring{$\limsup \le \frac{32}{\pi e}$}{limsup <= 32/(pi e)})}
+
+Work on the \emph{doubled strip} $0<\ImPart z<\pi$, where harmonic measure at the midpoint $\ImPart z=\frac{\pi}{2}$ is identically $\frac{1}{2}K$ on each boundary. For $\epsilon\in(0,\frac{1}{2}]$ and $t>0$, define the locally integrable capped boundary log-modulus $\ell_{t,\epsilon}(x):=\min\{2\ln(t|\sinh x|),\,2\ln\epsilon\}<0$ (which has an integrable logarithmic singularity $2\ln|x|$ at $x=0$ and equals $2\ln\epsilon$ for all $|x|\ge\operatorname{arsinh}(\epsilon/t)$). Let $q=q_{t,\epsilon}$ be the zero-free outer function in $0<\ImPart z<\pi$ with $|q(x)|=1$ on $\R$, $\ln|q(x+i\pi)|=\ell_{t,\epsilon}(x)$ for $x\ne 0$, and $q(0)=1$:
+\[
+  \ln|q(x+iy)| = \frac{\sin y}{2\pi}\int_{\R}\frac{\ell_{t,\epsilon}(s)}{\cosh(x-s)+\cos y}\,ds.
+\]
+
+\begin{proof}[Proof of $\limsup_{B\to\infty}\Delta(B)/(Be^{-\frac{\pi}{2}B})\le \frac{32}{\pi e}$]
+Define the positive harmonic function $P(z):=\RePart\frac{1+q(z)}{1-q(z)}>0$ on the doubled strip $0<\ImPart z<\pi$. Because $\ell_{t,\epsilon}(s)\le 2\ln\epsilon < 0$ everywhere and equals $2\ln\epsilon$ for all $|s|\ge s_0:=\operatorname{arsinh}(\epsilon/t)$, we have $|q(x+iy)|\le \epsilon^{2y/\pi}$ on $0<y<\pi$, and dominated convergence gives $|q(x+iy)|\to \epsilon^{2y/\pi}\in(0,1)$ uniformly on compact subsets of $y\in(0,\pi)$ as $|x|\to\infty$. On the upper half-strip $\frac{\pi}{2}<\ImPart z<\pi$, $|q(z)|\le\epsilon\le\frac{1}{2}$ so $\frac{1+q(z)}{1-q(z)}$ is bounded holomorphic; by Fatou's theorem, its top-boundary measure is purely absolutely continuous with bounded trace $P_\pi\in L^\infty(\R)$ satisfying $|P_\pi(s)-1|\le 4|q(s+i\pi)| = 4\min(t^2\sinh^2 s,\epsilon^2)$ for a.e.\ $s\in\R$. On the bottom boundary $\R$, $\ell_{t,\epsilon}$ is strictly negative and bounded away from $0$, so $q$ extends holomorphically across $\R$ by Schwarz reflection with $|q(x)|=1$ and strictly increasing smooth phase $\theta(x)=\arg q(x)$ (by the Hopf lemma). Near each point $\eta_k\in\R$ where $q(\eta_k)=1$, $1-q(z)\sim -i\theta'(\eta_k)(z-\eta_k)$, so as $y\downarrow 0$,
+\[
+  P(x+iy) = \RePart\frac{2}{-i\theta'(\eta_k)(x-\eta_k+iy)} + O(1)
+  = \frac{2y}{\theta'(\eta_k)\big((x-\eta_k)^2+y^2\big)} + O(1)
+  \;\longrightarrow\; \frac{2\pi}{\theta'(\eta_k)}\,\delta_{\eta_k}(x).
+\]
+Since $P(z)$ is positive harmonic on $0<\ImPart z<\pi$ and uniformly bounded above and away from $0$ as $|x|\to\infty$ on each slice $y\in(0,\pi)$ (ruling out any singular harmonic measure at $\pm\infty$), the strip Herglotz/Poisson representation of $P$ (with bounded absolutely continuous upper trace $P_\pi\in L^\infty(\R)$ and purely atomic lower Clark measure $\nu = 2\pi\sum_{k\in\Z}\frac{\delta_{\eta_k}}{\theta'(\eta_k)}$, $\eta_0=0$; cf.~\cite{Clark:1972,Poltoratski:2006}) evaluated at the midpoint $\ImPart z=\frac{\pi}{2}$ gives:
+\[
+  (K*\nu)(x) = 2P_m(x) - (K*P_\pi)(x),
+  \qquad P_m(x):=P\!\left(x+i\tfrac{\pi}{2}\right), \quad q_m(x):=q\!\left(x+i\tfrac{\pi}{2}\right).
+\]
+By Cauchy--Riemann on $\ln|q(x+iy)|$ at $z=0$,
+\[
+  \theta'(0) = -\left.\partial_y\ln|q(0+iy)|\right|_{y=0}
+  = -\frac{1}{2\pi}\int_{\R}\frac{\ell_{t,\epsilon}(s)}{\cosh s + 1}\,ds
+  = -\frac{1}{4\pi}\int_{\R}\frac{\ell_{t,\epsilon}(s)}{\cosh^2(s/2)}\,ds.
+\]
+Observe also the exact strip Poisson identity: since $\ln|\cosh w|$ is harmonic on the symmetric strip $|\ImPart w|<\frac{\pi}{2}$ with linear growth $|x|+O(1)$ and boundary values $\ln|\cosh(s\pm i\frac{\pi}{2})|=\ln|\sinh s|$, evaluating its strip Poisson integral at $w=x\in\R$ gives
+\[
+  \frac{1}{\pi}\int_{\R}\frac{\ln|\sinh s|}{\cosh(x-s)}\,ds = \ln\cosh x \qquad (x\in\R).
+\]
+Fix $\epsilon := \sqrt{t_*}$. Without the cap, the Poisson identity above gives $\ln|q_{\mathrm{uncapped}}(x+i\frac{\pi}{2})|=\ln(t\cosh x)$ and $\theta_{\mathrm{uncapped}}'(0)=-a^{-1}\ln t - d$. For any $t\in[t_*,2t_*]$, the cap modifies $\ell_{t,\epsilon}$ only on $|s|\ge s_0=\operatorname{arsinh}(\epsilon/t)$, where (since $\coth u$ is decreasing and $s_0\ge 1$ uniformly on $[t_*,2t_*]$ for all sufficiently large $B$)
+\[
+  0 \le 2\ln(t|\sinh s|) - 2\ln\epsilon
+  = 2\ln\frac{\sinh|s|}{\sinh s_0}
+  = 2\int_{s_0}^{|s|}\coth u\,du
+  \le 2\coth(s_0)(|s|-s_0)
+  \le 3(|s|-s_0),
+\]
+perturbing $\theta'(0)$ upward by a nonnegative cap error bounded uniformly by $C\int_{s_0}^\infty (s-s_0)e^{-s}\,ds = O(e^{-s_0}) = O(t/\epsilon) = O(\sqrt{t_*})$: hence $\theta'(0)|_{t=t_*}\ge B$, while at $t=2t_*$ we have $\theta'(0)|_{t=2t_*}=B-\frac{2}{\pi}\ln 2+O(\sqrt{t_*})<B$ for all sufficiently large $B$ (and as $t\uparrow\epsilon$, $\theta'(0)$ decreases to $-\frac{2}{\pi}\ln\epsilon-\frac{1}{\pi}\int_0^{\operatorname{arsinh}1}\frac{\ln\sinh s}{\cosh^2(s/2)}\,ds = \frac{B}{2}+O(1)<B$). By continuity and strict monotonicity in $t$, the intermediate value theorem selects a unique $t\in[t_*,2t_*]$ with $t=t_*(1+O(\sqrt{t_*}))$ such that $\theta'(0)=B$ exactly.
+
+Define the positive dual comb $\mu := B(\nu - \frac{2\pi}{B}\delta_0)$ supported on $\R\setminus\{0\}$. Because $(K*2\pi\delta_0)(x)=\frac{2}{\cosh x}$ and $K*1=1$, the dual slack~\eqref{eq:strip_dual} simplifies identically to
+\begin{equation}
+  h(x) = \frac{2}{\pi}r_0\cosh x + 2B\big(P_m(x)-1\big) - B\big(K*(P_\pi-1)\big)(x).
+  \label{eq:clark_slack}
+\end{equation}
+For $B$ large enough that $|q_m(x)|\le\min(t\cosh x,\epsilon)\le\frac{1}{2}$, we have $2(P_m-1)=\frac{4\RePart q_m - 4|q_m|^2}{|1-q_m|^2}\ge -4|q_m|\ge -4t\cosh x$. On the top boundary, $|P_\pi(s)-1|\le 4\min(t^2\sinh^2 s,\epsilon^2)$ and $K(x-s)\le\frac{4}{\pi}\cosh x\,e^{-|s|}$ yield (splitting at $|s|=\ln(\epsilon/t)$) $|K*(P_\pi-1)(x)|\le 32\,t\epsilon\cosh x$ globally on $\R$. Setting $r_0 := \frac{\pi}{2}B(4t + 32t\epsilon)$ therefore guarantees $h(x)\ge 0$ for every $x\in\R$.
+
+To evaluate $\int_{\R} h w$, expand $P_m - 1 = 2\RePart q_m + O(|q_m|^2)$. Here $\int_{\R}|q_m|^2 w \le t^2\int_{\R}\cosh^2 x\,w(x)\,dx=O(t^2)$. For the linear term, rewrite $\int_{\R} q(x+i\frac{\pi}{2})w(x)\,dx = \int_{\ImPart z=\pi/2} q(z)w(z-i\frac{\pi}{2})\,dz$. Since $w(\zeta)=\frac{2}{\pi}\sech^3\zeta$ is holomorphic on $|\ImPart\zeta|<\frac{\pi}{2}$ and decays as $O(e^{-3|\RePart\zeta|})$ uniformly on $|\ImPart\zeta|\le\frac{\pi}{4}$, we may shift the contour upward to $\ImPart z=\frac{3\pi}{4}$ without crossing poles. Using $\ell_{t,\epsilon}(s)\le 2\ln(t|\sinh s|)$ and $\frac{\sin(3\pi/4)}{2\pi}\int_{\R}\frac{ds}{\cosh(x-s)+\cos(3\pi/4)}=\frac{3}{4}$, we obtain uniformly in $x\in\R$:
+\[
+  \ln\!\left|q\!\left(x+i\tfrac{3\pi}{4}\right)\right|
+  \le \frac{1}{\sqrt{2}\,2\pi}\int_{\R}\frac{2\ln(t|\sinh s|)}{\cosh(x-s)-1/\sqrt{2}}\,ds
+  \le \frac{3}{2}\ln(t\cosh x) + C,
+\]
+so $|q(x+i\frac{3\pi}{4})|\le C t^{3/2}e^{3|x|/2}$ alongside $|w(x+i\frac{\pi}{4})|\le C e^{-3|x|}$, giving $\int_{\R}(P_m-1)w = O(t^{3/2})$. Since $\int_{\R}\cosh x\,w(x)\,dx=\frac{4}{\pi}$ and $2(K*w)=c$ gives $\int_{\R}|P_\pi-1|(K*w) = \frac{1}{2}\int_{\R}|P_\pi-1|c = O(t\epsilon)$, integrating~\eqref{eq:clark_slack} against $w$ yields
+\[
+  \int_{\R} h(x)\,w(x)\,dx = \frac{2}{\pi}r_0\cdot\frac{4}{\pi} + O(Bt\epsilon) + O(Bt^{3/2}) = \frac{16}{\pi}Bt_*\big(1 + O(e^{-\frac{\pi}{4}B})\big) = \frac{32}{\pi e}Be^{-\frac{\pi}{2}B}\big(1 + O(e^{-\frac{\pi}{4}B})\big).
+\]
+Truncating $\mu$ at $|\eta_k|>M$ shifts $K*\mu$ by at most $C_B e^{-M}\cosh x$, absorbed into $r_0$ at vanishing cost as $M\to\infty$. Thus $\limsup_{B\to\infty}\Delta(B)/(Be^{-\frac{\pi}{2}B})\le\frac{32}{\pi e}$.
+\end{proof}
+
+\begin{proof}[Derivation of the Three-Term Asymptotic Law~\eqref{eq:thm2_sound}]
+Fix any $\varepsilon\in(0,\frac{1}{2}C_0)$ with $C_0:=\frac{32}{\pi e}$. By~\eqref{eq:thm2_C0}, there exists $B_\varepsilon\ge 2$ such that
+\begin{equation}
+  (C_0-\varepsilon)Be^{-\frac{\pi}{2}B} \le \Delta(B) \le (C_0+\varepsilon)Be^{-\frac{\pi}{2}B}
+  \qquad \text{for all } B\ge B_\varepsilon.
+  \label{eq:Delta_sandwich}
+\end{equation}
+Because $1-c_s(\sigma)\ge 0$ for all $\sigma\in\Aset$, $B\mapsto\Delta(B)$ is nonincreasing on $(0,\infty)$, so $\Delta(B)\ge\Delta(B_\varepsilon)>0$ for every $B\in(0,B_\varepsilon]$. On the other hand, for any $C>0$, on the restricted half-line $B\ge B_\varepsilon$ the function $F_C(B):=B\delta+CBe^{-\frac{\pi}{2}B}$ has a unique stationary point $B_C(\delta)>B_\varepsilon$ (for all sufficiently small $\delta>0$) solving $\delta = C(\frac{\pi}{2}B-1)e^{-\frac{\pi}{2}B}$, namely
+\[
+  \frac{\pi}{2}B_C(\delta)
+  = \ln\!\left(\frac{C}{\delta}\ln\frac{1}{\delta}\right)
+    + \frac{\ln\ln(1/\delta) + \ln C + O(1)}{\ln(1/\delta)},
+  \qquad
+  2\inf_{B\ge B_\varepsilon} F_C(B)
+  = \frac{4}{\pi}\,\delta\ln\!\left(\frac{e C}{\delta}\ln\frac{1}{\delta}\right)
+    + O\!\left(\delta\,\frac{\ln\ln(1/\delta)}{\ln(1/\delta)}\right).
+\]
+In particular, $\inf_{B\ge B_\varepsilon} F_{C_0+\varepsilon}(B) = O(\delta\ln\frac{1}{\delta}) < \Delta(B_\varepsilon) \le \inf_{B\in(0,B_\varepsilon]}[B\delta+\Delta(B)]$ for all sufficiently small $\delta>0$, so the global infimum over $B>0$ in~\eqref{eq:legendre_primal} is identically attained on $[B_\varepsilon,\infty)$:
+\[
+  2\inf_{B\ge B_\varepsilon} F_{C_0-\varepsilon}(B)
+  \le \mathcal{E}_{\mathrm{disc}}(1-\delta)
+  \le 2\inf_{B\ge B_\varepsilon} F_{C_0+\varepsilon}(B).
+\]
+Subtracting $\frac{4}{\pi}\delta\ln(\frac{32}{\pi\delta}\ln\frac{1}{\delta})$ (using $e C_0 = \frac{32}{\pi}$), dividing by $\delta$, taking $\limsup_{\delta\downarrow 0}$ and $\liminf_{\delta\downarrow 0}$, and then sending $\varepsilon\downarrow 0$ proves~\eqref{eq:thm2_sound}. Note that the explicit next term of the saddle expansion of $2\inf_{B\ge 2} F_{C_0}(B)$ is $+\frac{4}{\pi}\delta\frac{\ln L + \ln(32/(\pi e))}{L} > 0$ (since $\ln\frac{32}{\pi e}\approx 1.321 > 0$), so the three-term asymptotic formula approaches the leading-order Legendre surrogate $2\inf_{B\ge 2} F_{C_0}(B)$ from \emph{below} and is not a finite-$\delta$ upper bound (for example, at $\delta=10^{-2}$ and $10^{-5}$, $2\inf_{B\ge 2} F_{C_0}(B)/\delta$ equals $11.455$ and $21.107$, whereas $\frac{4}{\pi}(L+\ln L+\ln\frac{32}{\pi})$ equals $10.763$ and $20.725$).
+\end{proof}
+
+\paragraph{Finite-$B$ Meromorphic Dual Certificate and Fej\'er Estimates.}
+Complementing the capped Clark-measure proof, the explicit meromorphic regularized phase $\Phi_{B,L}'(z):=B+\frac{1}{\alpha_L}\frac{2}{\pi}(1-L\tanh(z/L)\coth z)$ ($\alpha_L:=\frac{2}{\pi}L\tan\frac{\pi}{2L}$) yields a 56-atom dual comb at $B=12, L=8$ certified globally positive on $[0,\infty)$ by 122 order-12 Arb Taylor-model intervals (\code{scripts/verify.py}, Check~4), giving the rigorous upper bound $C_0^{\mathrm{ub}}=3.76896848 < 4.000$ ($\min_{\xi\ge 0} h(\xi)\ge +1.01\times 10^{-12}$). On the primal side, evaluating~\eqref{eq:fejer_cert} at $(B,n,L)=(1500,4,20)$, $(9500,8,40)$, $(70000,16,80)$ with a float64 Lipschitz branch-and-bound upper bound on $M_{\mathrm{feas}}$ ($1.272539$, $1.140567$, $1.077301$, with rounding guards) and composite Simpson quadrature for $J$ (analytic tail truncation $2.03\times 10^{-13}$) gives finite-$B$ numerical estimates $C_0^{\mathrm{lb}} = 2.9567 \to 3.2887 \to 3.4792 < 3.7472$ (Check~3; Figure~\ref{fig:exact_constant}a).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_exact_constant_convergence.pdf}
+\caption{(a) Collapse of the prior bracket $[\frac{4}{\pi}e^{1/3}, 4]$ to $C_0(\infty)=\frac{32}{\pi e}\approx 3.747189$ (Theorem~\ref{thm:exact_constant}) on a logarithmic $B$-axis, showing Arb dual upper bounds $C_0^{\mathrm{UB}}(B)$ ($B=6\ldots 14$), the Arb meromorphic-phase dual upper bound ($B=12$: $3.7690$), and finite-$B$ outer-phase Fej\'er numerical estimates ($B=1500,9500,70000$). (b) Exponential decay $C_0^{\mathrm{KKT}}(B)-\frac{32}{\pi e}\sim\frac{32}{e^2}e^{-\frac{\pi}{2}B}$ in 50-digit Arb and rescaled KKT residual (inset) motivating Open Conjecture~\ref{conj:c1}.}
+\label{fig:exact_constant}
+\end{figure}
+
+\subsection{Exploratory Open Conjecture~\ref{conj:c1}: Conjectural Second-Order Coefficient \texorpdfstring{$c_1 = +\frac{32}{e^2}$}{c1 = +32/e2}}
+
+Evaluating our exploratory 50-digit midpoint-Newton KKT solver (note this is a point-evaluation solver, not an interval-Newton existence proof) across $B=6,8,10,12,14$ (\code{scripts/verify.py}, Check~2; Figure~\ref{fig:exact_constant}b) shows that $c_1^{\mathrm{KKT}}(B):=(C_0^{\mathrm{KKT}}(B)-\frac{32}{\pi e})e^{\frac{\pi}{2}B}$ increases monotonically from below ($4.3224378 \to 4.3302505 \to 4.3307026 \to 4.3307276 \to 4.3307290$ at $B=14$), consistent with the proposed coefficient $\frac{32}{e^2}=4.3307290636\ldots$ in high-precision point evaluations (while $H(0):=h_*(0)/(4Be^{-\frac{\pi}{2}B})$ approaches $\frac{4}{e}=1.4715177647\ldots$ from above). At $B=14$ the certified two-sided bracket width ($3.16\times 10^{-7}$, Table~\ref{tab:strong_duality}) is roughly $258$ times wider than $c_1 e^{-\frac{\pi}{2}B}\approx 1.22\times 10^{-9}$, so these are exploratory KKT point evaluations rather than interval-certified enclosures of $c_1$.
+
+\begin{conjecture}[Open --- Conjectural Second-Order Coefficient]
+\label{conj:c1}
+As $B\to\infty$,
+\[
+  \Delta(B) = \frac{32}{\pi e}Be^{-\frac{\pi}{2}B} + \frac{32}{e^2}Be^{-\pi B} + o\!\left(Be^{-\pi B}\right)
+  = \frac{16}{\pi}Bt_*\!\left(1 + \frac{\pi}{2}t_* + o(t_*)\right).
+\]
+\end{conjecture}
+A matched-asymptotics construction in the nonlinear endpoint layer $x=\ln(1/t_*)+O(1)$ ($u\asymp t_*$) where $|q_m(x)|=O(1)$ is a plausible approach to proving the $O(t_*)$ correction.
+
+% ===========================================================================
+\section{Linear \texorpdfstring{$O(\delta)$}{O(delta)} No-Go Theorems: Reversible Operators and Fixed Algebraic Degree}
+\label{sec:linear_nogo}
+
+Consider a linear operator pencil $T(k)=kV-iH$ on a Hilbert space $\Hcal$ with $V=V^\dagger$, $\|V\|_{\mathrm{op}}\le 1$, and symmetric nonnegative $H\succeq 0$ on its domain $\mathcal{D}(H)$ (i.e.\ $\langle\phi,H\phi\rangle\in[0,\infty)$ for every $\phi\in\mathcal{D}(H)$). For any normalizable first-sheet eigenfunction $\phi\in\mathcal{D}(H)$ with $\|\phi\|=1$ and $(kV-iH)\phi=\omega(k)\phi$, taking the inner product with $\phi$ gives $\omega(k) = k\langle\phi,V\phi\rangle - i\langle\phi,H\phi\rangle$, whence
+\[
+  |\RePart\omega(k)| = |\RePart k|\,|\langle\phi,V\phi\rangle| \le |\RePart k|,
+  \qquad
+  \ImPart\omega(k) = \ImPart k\,\langle\phi,V\phi\rangle - \langle\phi,H\phi\rangle \le |\ImPart k|.
+\]
+The first inequality alone---$|\RePart\omega(k)|\le|\RePart k|$ throughout $|k|<R_{\mathrm{phys}}$---forces the reversible ceiling~\cite{Whetstone:2026c} (sharp for the projected analytic inequality $|\RePart\omega|\le|\RePart k|$ via $k\mapsto ik$, $\tau=-\sin\alpha$ from the non-dissipative Markov $L$-moment boundary of Pajer and Salehian~\cite{Pajer:2026ps}, and an upper bound for the reversible operator class):
+\begin{equation}
+  R_{\mathrm{phys}}\,\Gamma_s \le \frac{16}{3\pi}\cos^3\alpha \le 4\delta,
+  \qquad
+  \frac{2\alpha + \sin(2\alpha)}{\pi} = \cs = 1-\delta \quad \left(\alpha\in\left[0,\tfrac{\pi}{2}\right]\right).
+  \label{eq:rev_ceiling}
+\end{equation}
+The universal $4\delta$ ceiling in~\eqref{eq:rev_ceiling} has a five-line direct Fourier proof. Fix $0<r<R_{\mathrm{phys}}$ and set $g(\theta):=r^{-1}\RePart\omega(re^{i\theta})$ on $[-\pi,\pi]$. From $\omega(k)=\cs k-\frac{i}{2}\Gamma_s k^2+O(k^3)$, Fourier orthogonality gives $\int_{-\pi}^{\pi} g(\theta)\cos\theta\,d\theta = \pi(1-\delta)$ and $\int_{-\pi}^{\pi} g(\theta)\sin(2\theta)\,d\theta = \frac{\pi}{2}r\Gamma_s$. By $|g(\theta)|\le|\cos\theta|$, the nonnegative deficit $d(\theta):=\cos^2\theta - g(\theta)\cos\theta \ge 0$ satisfies $\int_{-\pi}^{\pi} d(\theta)\,d\theta = \pi\delta$. Since $\int_{-\pi}^{\pi}\cos^2\theta\sin\theta\,d\theta=0$ and $\sin(2\theta)=2\sin\theta\cos\theta$,
+\[
+  \frac{\pi}{2}r\Gamma_s
+  = 2\int_{-\pi}^{\pi} g(\theta)\cos\theta\,\sin\theta\,d\theta
+  = -2\int_{-\pi}^{\pi} d(\theta)\sin\theta\,d\theta
+  \le 2\int_{-\pi}^{\pi} d(\theta)\,d\theta
+  = 2\pi\delta,
+\]
+so $r\Gamma_s \le 4\delta$, and letting $r\uparrow R_{\mathrm{phys}}$ gives $R_{\mathrm{phys}}\Gamma_s\le 4\delta$. (With $\beta:=\frac{\pi}{2}-\alpha\in[0,\frac{\pi}{2}]$, $\frac{d}{d\beta}[4\delta(\beta)-\frac{16}{3\pi}\sin^3\beta] = \frac{16}{\pi}\sin^2\beta(1-\cos\beta)\ge 0$ and $\frac{16}{3\pi}\sin^3\beta = 4\delta(1-\frac{3}{10}\beta^2+O(\beta^4))$ as $\delta\downarrow 0$.)
+
+\subsection{Theorem~\ref{thm:reversible_nogo}: Linearized Relativistic Boltzmann Equations and Purely Relaxational Stieltjes Kernels}
+
+\begin{theorem}[Reversible Kinetic and Passive Stieltjes No-Go]
+\label{thm:reversible_nogo}
+The linear ceiling $R_{\mathrm{phys}}\Gamma_s\le 4\delta$ holds for every normalizable first-sheet sound branch in both of the following infinite-dimensional classes:
+\begin{enumerate}
+  \item \emph{Linearized relativistic Boltzmann equations:} $p^\mu\partial_\mu\delta f = -\mathcal{L}[\delta f]$ around global thermal equilibrium $f_0(p)$ with weight $W(p):=f_0(p)$ (Maxwell--J\"uttner) or $W(p):=f_0(p)(1\pm f_0(p))$ (Bose--Einstein / Fermi--Dirac), $\delta f = W\phi$, and any detailed-balance collision operator whose weighted form $H\phi:=(p^0 W)^{-1}\mathcal{L}[W\phi]$ satisfies the entropy-weighted symmetry and dissipation condition $\langle\phi,H\psi\rangle_W=\langle H\phi,\psi\rangle_W$ and $\langle\phi,H\phi\rangle_W\ge 0$ on $\mathcal{D}(H)$, for every normalizable eigenmode $\phi\in\mathcal{D}(H)\subset L^2(\R^d, W\,d^dp)$. (Note that for ideal relativistic gases $\cs^2\le 1/d$, so the stiff limit $\delta\downarrow 0$ occurs in $d=1$, while the inequality $R_{\mathrm{phys}}\Gamma_s\le 4\delta$ holds in every dimension $d\ge 1$.)
+  \item \emph{Passive $k$-independent purely relaxational Stieltjes memory kernels:} every sound channel obeying
+  \begin{equation}
+    \omega^2 - k^2\big(1-\Pi(\omega)\big) = 0,
+    \qquad
+    \Pi(\omega) := \int_{(0,\infty)}\frac{\gamma\,d\mu(\gamma)}{\gamma - i\omega},
+    \label{eq:stieltjes_disp}
+  \end{equation}
+  where $\mu$ is any positive finite Borel measure on $(0,\infty)$ with total mass $w:=\mu((0,\infty))=1-\cs^2\in(0,1)$ and $\int_{(0,\infty)}\gamma^{-1}\,d\mu(\gamma)<\infty$, on any disc $|k|<R_{\mathrm{phys}}$ where $\omega(k)\notin -i\supp(\mu)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+1.\ \emph{Boltzmann Hilbert-space embedding.} Equip the linearized one-particle space with the entropy inner product $\langle\phi,\psi\rangle_W := \int_{\R^d}\overline{\phi(\mathbf{p})}\psi(\mathbf{p})\,W(p)\,d^dp$~\cite[Eqs.~(12)--(13)]{Gavassino:2024bh}. Dividing $p^\mu\partial_\mu\delta f=-\mathcal{L}[\delta f]$ by $p^0=E(\mathbf{p})>0$ yields the plane-wave eigenvalue problem $(kV-iH)\phi=\omega\phi$, where $(V\phi)(\mathbf{p}):=(\hat{\mathbf{k}}\cdot\mathbf{v}(\mathbf{p}))\phi(\mathbf{p})$ is bounded self-adjoint with $\|V\|_{\mathrm{op}}\le 1$ (since $|\hat{\mathbf{k}}\cdot\mathbf{v}|\le 1$), and $H$ satisfies $\langle\phi,H\phi\rangle_W = \int_{\R^d}\overline{\phi}\,\mathcal{L}[W\phi]\,\frac{d^dp}{p^0}\in[0,\infty)$ by detailed balance and the linearized $H$-theorem. Applying~\eqref{eq:rev_ceiling} to any normalizable first-sheet eigenmode $\phi\in\mathcal{D}(H)$ yields $R_{\mathrm{phys}}\Gamma_s\le 4\delta$.
+
+2.\ \emph{Self-adjoint relaxation realization of~\eqref{eq:stieltjes_disp}.} Set $\Hcal:=\C\oplus\C\oplus L^2((0,\infty),d\mu)$ with elements $(a,b,\psi(\gamma))^T$, let $\mathbf{u}(\gamma)\equiv 1\in L^2(\mu)$ ($\|\mathbf{u}\|_\mu^2=w=1-\cs^2$), and define
+\[
+  V := \begin{pmatrix} 0 & \cs & \langle\mathbf{u},\cdot\rangle_\mu \\ \cs & 0 & 0 \\ \mathbf{u} & 0 & 0 \end{pmatrix},
+  \qquad
+  H := \begin{pmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & M_\gamma \end{pmatrix},
+  \qquad (M_\gamma\psi)(\gamma):=\gamma\psi(\gamma).
+\]
+Clearly $V=V^\dagger$ and $H=H^\dagger\succeq 0$. By Cauchy--Schwarz and $\cs^2+w=1$, $\|V(a,b,\psi)\|^2 = |\cs b+\langle\mathbf{u},\psi\rangle_\mu|^2+(\cs^2+w)|a|^2 \le \|(a,b,\psi)\|^2$, so $\|V\|_{\mathrm{op}}=1$. For any $\omega\notin -i\supp(\mu)$ with $\omega\ne 0$, $(kV-iH)(a,b,\psi)^T=\omega(a,b,\psi)^T$ gives $b=\frac{k\cs}{\omega}a$ and $\psi(\gamma)=\frac{ka}{\omega+i\gamma}=\frac{-ika}{\gamma-i\omega}\in L^2(\mu)$ (with $\gamma\psi\in L^2(\mu)$ since $|\gamma/(\gamma-i\omega)|$ is bounded on $\supp(\mu)$). Substituting into the first row and multiplying by $\omega$ gives
+\[
+  \omega^2 = k^2\cs^2 + k^2\int_{(0,\infty)}\frac{-i\omega\,d\mu(\gamma)}{\gamma-i\omega}
+  = k^2\!\left(\cs^2 + \int_{(0,\infty)}\!\left(1-\frac{\gamma}{\gamma-i\omega}\right)d\mu(\gamma)\right)
+  = k^2\big(1-\Pi(\omega)\big).
+\]
+Hence every first-sheet branch of~\eqref{eq:stieltjes_disp} avoiding $-i\supp(\mu)$ obeys~\eqref{eq:rev_ceiling}, giving $R_{\mathrm{phys}}\Gamma_s\le 4\delta$.
+\end{proof}
+
+\paragraph{Concrete Microscopic Checks.}
+In $(1+1)$d Anderson--Witting relaxation-time kinetic theory~\cite{Anderson:1974aw} ($\tau_R=1$, Maxwell--J\"uttner equilibrium $f_0(p)=e^{-E/T}$, $E=\sqrt{p^2+m^2}$, $v=p/E$; cf.~\cite{Bajec:2025bs} for massive RTA analytic structure), setting $I_2:=\int_0^\infty E^2 f_0(p)\,E\,dt$, $J_2:=\int_0^\infty p^2 f_0(p)\,E\,dt$, and $K_2:=\int_0^\infty p^2 v^2 f_0(p)\,E\,dt$ in rapidity $p=m\sinh t$, exact Landau matching gives $\cs^2=J_2/I_2$, $\Gamma_s = K_2/J_2 - J_2/I_2 \sim \frac{\pi}{4}(m/T)^3$, and $\delta\sim\frac{1}{4}(m/T)^2$. Along the negative imaginary axis $k=-i\kappa$, introducing the shifted kinetic frequency variable $a_{\mathrm{kin}}:=1-i\omega$ (for which the paired Anderson--Witting denominator is $a_{\mathrm{kin}}^2-\kappa^2 v^2$ and the branch-cut edge lies at $a_{\mathrm{kin}}=\kappa+0^+$; evaluated numerically at $a_{\mathrm{kin}}=\kappa+10^{-12}$ in \code{scripts/verify.py}, Check~5; Figure~\ref{fig:delay_line}b), root-finding locates a numerical cut-edge scale $\kappa_{\mathrm{cut}}\to\frac{1}{2}$ as $m/T\downarrow 0$, yielding $\kappa_{\mathrm{cut}}\Gamma_s/\delta = 0.397\to 0.0151$ across $m/T=1.0\to 0.01$ (note this diagnostic locates a branch-cut encounter rather than certifying the nearest singularity on the complex $k$-plane). A single-pole passive Stieltjes bath $s^3+s^2+k^2s+(1-w)k^2=0$ has $R_{\mathrm{phys}}\to 1$, $\Gamma_s=w$, $\delta\sim w/2$, hence $R_{\mathrm{phys}}\Gamma_s/\delta\to 2.000000 < 4$.
+
+\subsection{Theorem~\ref{thm:fixed_N_nogo}: Fixed-Degree Algebraic No-Go}
+
+\begin{theorem}[Fixed-Dimension / Fixed-Degree Algebraic No-Go]
+\label{thm:fixed_N_nogo}
+For every fixed integer $N\ge 1$, there exists a constant $C_N<\infty$ such that every causal analytic sound branch $\omega(k)=(1-\delta)k-\frac{i}{2}\Gamma_s k^2+O(k^3)$ satisfying~\eqref{eq:microcausality} on $|k|<R_{\mathrm{phys}}$ that is a root of a nonzero polynomial spectral curve $P(\omega,k)=0$ of total degree at most $N$---in particular, via~\cite{Knese:2019,Serantes:2026ser}, every covariantly stable degree-$N$ hydrodynamic model (normal or non-normal, with no bound on $\tau_\star$)---obeys
+\begin{equation}
+  R_{\mathrm{phys}}\,\Gamma_s \le C_N\,\delta.
+  \label{eq:fixed_N_ceiling}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Rescale to $R_{\mathrm{phys}}=1$ and rotate to $w=-ik$, $s(w)=-i\omega(iw)=(1-\delta)w+\frac{1}{2}\Gamma_s w^2+O(w^3)$, so $\RePart s(w)\le|\RePart w|$ on $|w|<1$. Set $f(w):=\frac{w-s(w)}{\delta}=w-\frac{\Gamma_s}{2\delta}w^2+O(w^3)$. On $\D_+:=\{|w|<1,\;\RePart w>0\}$, $F(w):=w-s(w)$ maps into $\{\RePart\zeta\ge 0\}$ with $F(0)=0$ and $F'(0)=\delta>0$. Mapping $\D_+$ onto $\{\RePart\zeta>0\}$ via $\zeta=\frac{w}{1-w^2}$, Julia's lemma gives $\RePart(1/F(w))\ge \delta^{-1}\RePart(\frac{1}{w}-w)$, bounding $|f(w)|$ uniformly (independently of $\delta$ and $N$) on compact subsets of $\D_+$.
+
+Suppose for contradiction that a sequence of degree-$\le N$ branches $(P_j, f_j)$ has $|f_j''(0)|=\Gamma_{s,j}/\delta_j\to\infty$. Substituting $s=w-\delta_j f$ into $P_j$ yields nonzero polynomials $Q_j(w,y)$ of total degree $\le N$ with $Q_j(w,f_j(w))\equiv 0$. Normalize each $Q_j$ to unit coefficient norm and pass to a convergent subsequence $Q_j\to Q_\infty\not\equiv 0$, written $Q_\infty(w,y)=\sum_{k=0}^d a_k(w)y^k$ with $a_d\not\equiv 0$. Uniform boundedness on $\D_+$ and $f_j'(0)=1$ force $d\ge 1$. Pick $r\in(0,1)$ such that $a_d(w)$ has no zeros on $|w|=r$. Then all roots of $Q_\infty(w,\cdot)$ on $|w|=r$ lie inside $|y|<M$ for some $M>\sup_j|f_j(r)|$ (finite since $r\in\D_+$). For all large $j$, $Q_j(w,y)\ne 0$ on $\{|w|=r,\;|y|=M\}$, so continuity along $|w|=r$ from $f_j(r)$ forces $|f_j(w)|<M$ on $|w|=r$. By the maximum modulus principle and Cauchy's estimate, $|f_j''(0)|\le 2M/r^2$, contradicting $|f_j''(0)|\to\infty$.
+\end{proof}
+
+\begin{proposition}[Sharp Linear Order $C_N = \Theta(N)$]
+\label{prop:CN_order}
+The optimal degree-$N$ constant $C_N$ in Theorem~\ref{thm:fixed_N_nogo} satisfies $C_N = \Theta(N)$ as $N\to\infty$ (with the exact leading coefficient of $C_N/N$ remaining open; cf.~Bernstein-type inequalities for multivalent algebraic branches~\cite{Roytwarf:1997ry} and Gavassino, Zhou, and Noronha's diffusive bound $\mathfrak{D}\le N w^2\tau_g$~\cite[Sec.~III.D, Eq.~(34)]{Gavassino:2026gzn}).
+\end{proposition}
+
+\begin{proof}
+\emph{Lower bound $C_N \ge 2(N-1)$.} For any $N\ge 2$, set $m:=N-1$ and take the GZN Cayley-transform chain~\cite[Eq.~(22)]{Gavassino:2026gzn} (whose triangular inverse matrices appear already in Davies--Simon~\cite[Eqs.~(1.23), (1.28)--(1.29)]{Davies:2006ds}) $H:=(I-S_m)(I+S_m)^{-1}$ ($\RePart H\succeq 0$ since $\|S_m\|_2\le 1$) with $b=m^{-1/2}\mathbf{1}$ and the velocity block $V$ of~\eqref{eq:frac_pencil}. Since $H^{-1}=I+2\sum_{j=1}^{m-1}S_m^j$, we have $b^TH^{-1}b = m$, giving $\Gamma_s = 2m\delta = 2(N-1)\delta$. For each fixed $m$, $A(s)=b^T(H+sI)^{-1}b$ is fixed independently of $\delta$ and holomorphic on $|s|<1$, so Rouch\'e's theorem on $s-(1-\delta)w-\delta w^2 A(s)=0$ gives $\liminf_{\delta\downarrow 0} R_{\mathrm{phys}}\ge 1$, hence $C_N\ge 2(N-1)$ (while Proposition~\ref{prop:normal_realization} already yields $C_N\ge\frac{N+1}{8}$ along odd $N=2m+1$ with $m\ge 60$ within the normal class).
+
+\emph{Upper bound $C_N = O(N)$.} Normalize $R_{\mathrm{phys}}=1$ and first replace $P(\omega,k)$ by an irreducible factor $P_0(\omega,k)$ of total degree at most $N$ annihilating the selected holomorphic germ $\omega(k)$ near $k=0$. Set $g(w):=\frac{w-s(w)}{\delta w}=1-\frac{\Gamma_s}{2\delta}w+O(w^2)$ on $\D$. If $g$ is constant then $\Gamma_s=0$. Otherwise, for every $a\in\C$, the univariate polynomial $q_a(w):=P_0(i(1-\delta a)w,iw)$ of degree at most $N$ cannot vanish identically (if $q_a\equiv 0$, then the linear factor $\omega-(1-\delta a)k$ divides the irreducible polynomial $P_0$, forcing $\omega(k)\equiv(1-\delta a)k$ and hence $g\equiv a$, a contradiction). Moreover, if $w_0\in\D$ is a root of $g(w)=a$ of multiplicity $m\ge 1$, then $s(w)-(1-\delta a)w = -\delta w(g(w)-a) = O((w-w_0)^m)$ (and $O(w^{m+1})$ when $w_0=0$), so Taylor-expanding $0 = P_0(is(w),iw) = q_a(w) + O((w-w_0)^m)$ shows that $(w-w_0)^m$ divides $q_a(w)$. Hence $g$ takes every value $a\in\C$ at most $N$ times in $\D$ counting multiplicity.
+
+On $\D_+$, Julia's inequality from Theorem~\ref{thm:fixed_N_nogo} gives $|g(w)|\le [\RePart(w)(\frac{1}{|w|}-|w|)]^{-1}$. For every $w$ in the disc $|w-\frac{1}{4}|\le\frac{1}{8}$, we have $|w|\le\frac{3}{8}$ and $|\arg w|\le\frac{\pi}{6}$, whence $\RePart(w)(\frac{1}{|w|}-|w|)\ge \frac{55}{64}\cdot\frac{\sqrt{3}}{2}>\frac{1}{2}$ and thus $|g(w)|<2$. For each $t\in[0,2\pi)$, the function $h_t(w):=g(w)-2e^{it}$ has no zeros in $|w-\frac{1}{4}|\le\frac{1}{8}$ and at most $N$ zeros (counting multiplicity) in $|w-\frac{1}{4}|<\frac{5}{8}\subset\D$; Jensen's formula on $|w-\frac{1}{4}|\le\frac{5}{8}$ yields
+\[
+  \frac{1}{2\pi}\int_0^{2\pi}\ln\!\left|g\!\left(\tfrac{1}{4}+\tfrac{5}{8}e^{i\theta}\right)-2e^{it}\right|d\theta
+  \le \ln\!\left|g\!\left(\tfrac{1}{4}\right)-2e^{it}\right| + N\ln 5.
+\]
+Averaging over $t\in[0,2\pi)$ via $\frac{1}{2\pi}\int_0^{2\pi}\ln|z-2e^{it}|\,dt = \ln 2 + \ln^+\frac{|z|}{2}$ (and $|g(\frac{1}{4})|<2$) cancels $\ln 2$ and gives $\frac{1}{2\pi}\int_0^{2\pi}\ln^+(|g(\frac{1}{4}+\frac{5}{8}e^{i\theta})|/2)\,d\theta \le N\ln 5$. By the Poisson kernel bound $\frac{1+3/5}{1-3/5}=4$ for the subharmonic function $\ln^+(|g|/2)$ on $|w-\frac{1}{4}|<\frac{5}{8}$, we obtain $\ln^+|g(w)|\le \ln 2 + 4N\ln 5 = O(N)$ on $|w|\le\frac{1}{8}$. Applying the half-disc Poisson comparison of Section~\ref{sec:kato_phase_diagram} at the endpoint $\alpha=p=1$ (where the uncontrolled wedge is the left half-disc $W=\{\RePart w<0\}$ directly, requiring no conformal power map) with bulk bound $O(N)$ on $|w|=\frac{1}{8}$ in place of $O(L)$ yields $\int_0^{2\pi}\ln^+|g(re^{i\theta})|\,d\theta \le C(1+Nr)$ for $0<r\le\frac{1}{32}$; choosing $r=c/N$ and applying Cauchy's estimate gives $\frac{\Gamma_s}{2\delta}=|g'(0)|=O(N)$.
+\end{proof}
+
+% ===========================================================================
+\section{Kato \texorpdfstring{$\rho$}{rho}-Sectorial Fractional-Logarithmic Scaling Law}
+\label{sec:kato_phase_diagram}
+
+Interpolating between reversible relaxation ($\rho=0$, $O(\delta)$) and unbounded sectoriality ($\rho\to\infty$, $\delta\ln\frac{1}{\delta}$) is uniform \emph{Kato $\rho$-sectoriality}~\cite{Kato:1995}: $V=V^\dagger$, $\|V\|_{\mathrm{op}}\le 1$, $\RePart H\succeq 0$, and
+\[
+  W(H) \subset \{z\in\C : \RePart z\ge 0,\;|\ImPart z|\le\rho\RePart z\},
+  \qquad \phi := \arctan\rho \in \left[0,\tfrac{\pi}{2}\right],
+  \qquad \alpha(\rho) := \frac{2\phi}{\pi} = \frac{2}{\pi}\arctan\rho \in [0,1].
+\]
+In rotated variables $w=-ik$, $s(w)=-i\omega(iw)$, $F(w):=w-s(w)=\delta w-\frac{\Gamma_s}{2}w^2+O(w^3)$, any first-sheet eigenvalue of $wV-H$ has numerical-range representation $F(w)=(1-v)w+h$ with $0\le 1-v\le 2$ and $|\arg h|\le\phi$. Setting $\beta:=\frac{\pi}{2}-\phi$, this enforces the three half-plane inequalities
+\begin{equation}
+  \RePart(e^{-i\vartheta}F(w)) \ge \min\big\{0,\;2\RePart(e^{-i\vartheta}w)\big\}
+  \qquad (\vartheta \in \{0,\pm\beta\}).
+  \label{eq:kato_cone}
+\end{equation}
+For $0<\rho<\infty$, whenever $w\in S\cap\D$ (where $S:=\{|\arg w|<\pi-\phi\}$), at least one of $\RePart(e^{\mp i\beta}w)$ is positive (in fact $\RePart(e^{-i\beta}w)>0$ for $\arg w\in(-\phi,\pi-\phi)$ and $\RePart(e^{i\beta}w)>0$ for $\arg w\in(-\pi+\phi,\phi)$), so~\eqref{eq:kato_cone} forces $F(w)$ into the closed sector $\overline{S}$ (and into the open sector $S$ by the open mapping theorem for nonconstant $F$), leaving an uncontrolled complementary wedge $W:=\{|\arg(-w)|<\phi\}$ of opening angle $2\phi = \pi\alpha$.
+
+\begin{theorem}[Kato $\rho$-Sectorial Fractional-Logarithmic Law]
+\label{thm:kato_phase_diagram}
+For every fixed $0\le\rho<\infty$ ($\alpha(\rho)=\frac{2}{\pi}\arctan\rho\in[0,1)$), maximal sound attenuation over both the Kato analytic cone~\eqref{eq:kato_cone} and finite-dimensional $\rho$-sectorial causal matrix pencils obeys the two-sided fractional-logarithmic law (with implied constants depending on $\rho$; uniformity as $\rho\to\infty$ is not claimed):
+\begin{equation}
+  \mathcal{E}_{\mathrm{pencil},\rho}(1-\delta) \;\asymp_\rho\; \delta\left(\ln\frac{1}{\delta}\right)^{\frac{2}{\pi}\arctan\rho}
+  \qquad (\delta\downarrow 0).
+  \label{eq:kato_frac_law}
+\end{equation}
+\end{theorem}
+
+The endpoint $\rho=0$ ($\alpha=0$) follows from Section~\ref{sec:linear_nogo}: Theorem~\ref{thm:reversible_nogo} gives $R_{\mathrm{phys}}\Gamma_s\le 4\delta$, while the 1-pole Stieltjes pencil attains $(2+o(1))\delta$. We now prove both sides of~\eqref{eq:kato_frac_law} for fixed $0<\rho<\infty$ ($0<\alpha<1$).
+
+\subsection{Proof of the Upper Bound \texorpdfstring{$O_\rho(\delta L^\alpha)$}{O(delta L alpha)} for \texorpdfstring{$0<\rho<\infty$}{0 < rho < inf}}
+
+Normalize $R_{\mathrm{phys}}=1$, let $L:=\ln(1/\delta)\ge 2$, and set $p:=\frac{\pi}{2(\pi-\phi)}=\frac{1}{2-\alpha}\in(\frac{1}{2},1)$. Define the subharmonic function $U(z):=\ln^+\frac{|F(z)|}{\delta|z|}$. On $|z|\le\frac{1}{2}$, microcausality $\RePart s(z)\le|\RePart z|$ with $s(0)=0$ gives $|F(z)|\le C|z|$ for an absolute constant $C$, hence $U(z)\le L+\ln^+ C$ on $|z|\le\frac{1}{2}$.
+
+\begin{proof}[Proof of upper bound in Theorem~\ref{thm:kato_phase_diagram} ($0<\rho<\infty$)]
+\textbf{Step 1 (Julia bound on $S$).} Because $w\mapsto w^p$ maps $S\cap\D$ onto $\D_+$ and $F(S\cap\D)\subset S$, $G(u):=F(u^{1/p})^p$ maps $\D_+$ into $\{\RePart\zeta>0\}$ with $G(u)=\delta^p u+o(u)$ as $u\to 0$. Julia's inequality via $\zeta=\frac{u}{1-u^2}$ gives $\RePart(1/G(u))\ge\delta^{-p}\RePart(\frac{1}{u}-u)$, and hence for $w=re^{i\theta}\in S\cap\D$,
+\begin{equation}
+  |F(re^{i\theta})| \le \frac{\delta r}{\big[(1-r^{2p})\cos(p\theta)\big]^{1/p}}.
+  \label{eq:julia_sector}
+\end{equation}
+In particular, $\int_{-\pi+\phi}^{\pi-\phi} U(re^{i\theta})\,d\theta \le \frac{1}{p}\int_{-\pi+\phi}^{\pi-\phi}\ln^+[(1-2^{-2p})^{-1}\sec(p\theta)]\,d\theta \le C_\phi^{(1)}$ for all $r\le\frac{1}{2}$.
+
+\textbf{Step 2 (Explicit dyadic $L^2$ boundary bound on $\partial S$).} Set $g(u):=G(u)/\delta^p$ ($\RePart g>0$ on $\D_+$). Then $h(u):=\RePart(g(u)^{1/2})$ is positive harmonic on $\D_+$ with $h(u)\ge\frac{1}{\sqrt{2}}|g(u)|^{1/2}$. Fix $R_0=r^p\le\frac{1}{8}$ (so $4R_0\le\frac{1}{2}<1$) and apply the half-disc Poisson representation of $h$ on $B_+(0,4R_0)$ at $u_0=R_0$. On the flat boundary $iy$ ($y\in[R_0,2R_0]$),
+\[
+  P_{B_+(0,4R_0)}(R_0,iy)
+  = \frac{R_0}{\pi}\!\left(\frac{1}{R_0^2+y^2}-\frac{16}{256R_0^2+y^2}\right)
+  \ge \frac{R_0}{\pi}\!\left(\frac{1}{5R_0^2}-\frac{16}{257R_0^2}\right)
+  > \frac{1}{8\pi R_0}.
+\]
+By positivity of $h$ and~\eqref{eq:julia_sector} at $\theta=0$ ($|g(R_0)|\le 2R_0$), $\frac{1}{R_0}\int_{R_0}^{2R_0}(|g(\pm iy)|/R_0)^{1/2}\,dy\le 16\pi$. Applying $(\ln^+ x)^2\le\frac{16}{e^2}x^{1/2}$ ($x=|g(\pm iy)|/y\le |g(\pm iy)|/R_0$) and substituting $y=s^p$ yields
+\begin{equation}
+  \int_r^{2r} U\!\left(s e^{\pm i(\pi-\phi)}\right)^2\frac{ds}{s}
+  \le \frac{1}{p^3}\int_{r^p}^{(2r)^p}\!\left(\ln^+\frac{|g(\pm iy)|}{y}\right)^2\frac{dy}{y}
+  \le \frac{256\pi}{p^3 e^2} =: C_1
+  \qquad (0<r<8^{-1/p}).
+  \label{eq:dyadic_L2}
+\end{equation}
+
+\textbf{Step 3 (Harmonic-measure comparison in the uncontrolled wedge $W$).} Map $W\cap\{|z|<r_0\}$ ($r_0:=8^{-1/p}$) conformally onto $B_+(0,\rho_0)$ ($\rho_0:=r_0^{1/\alpha}$) via $v=(-z)^{1/\alpha}$ (cf.~\cite{Garnett:2005gm}), and set $\widetilde{U}(v):=U(-v^\alpha)$. On $|v|=\rho_0$, $\widetilde{U}\le L+\ln^+ C$; on $v=\pm iy$,~\eqref{eq:dyadic_L2} gives $\int_\rho^{2\rho}\widetilde{U}(\pm iy)^2\frac{dy}{y}\le C_1/\alpha$ and hence $\int_\rho^{2\rho}\widetilde{U}(\pm iy)\frac{dy}{y}\le\sqrt{(C_1\ln 2)/\alpha}$. For $\tau=r^{1/\alpha}\le\rho_0/4$, the outer semicircle contributes at most $\frac{8(L+\ln^+ C)}{\rho_0}\tau$ pointwise in $\psi$, while integrating the flat-boundary Poisson kernel over $\psi\in(-\frac{\pi}{2},\frac{\pi}{2})$ via $u=\sin\psi$ gives the closed-form averaged kernel
+\begin{equation}
+  K_{\mathrm{avg}}(\tau,y)
+  := \frac{1}{\pi}\int_{-\pi/2}^{\pi/2}\frac{\tau\cos\psi}{\tau^2+y^2-2\tau y\sin\psi}\,d\psi
+  = \frac{1}{\pi|y|}\ln\!\left|\frac{|y|+\tau}{|y|-\tau}\right|.
+  \label{eq:K_avg}
+\end{equation}
+Splitting $|y|\le\tau/2$, $|y|\ge 2\tau$ (geometric dyadic summation using $\ln\frac{1+q}{1-q}\le 3q$ for $0<q\le\frac{1}{2}$), and $\tau/2\le|y|\le 2\tau$ (Cauchy--Schwarz in $L^2(dy/y)$) bounds the flat-boundary integral uniformly by $C_\phi^{(2)}$, yielding
+\begin{equation}
+  \int_0^{2\pi} U(re^{i\theta})\,d\theta \le C_\phi\big(1 + L\,r^{1/\alpha}\big)
+  \qquad \big(0 < r \le 4^{-\alpha}r_0\big).
+  \label{eq:subharm_circle}
+\end{equation}
+
+\textbf{Step 4 (Optimal radius and Cauchy estimate).} Choosing $r := c_\phi L^{-\alpha}$ (with $c_\phi>0$ small enough that $r\le 4^{-\alpha}r_0$) bounds~\eqref{eq:subharm_circle} uniformly. The Poisson kernel bound on $|z|\le r/2$ applied to $U(z)$ yields $|F(z)|\le C_\phi'\delta|z|$ on $|z|\le r/2$, and Cauchy's estimate on $F(z)/z$ at $z=0$ gives $\frac{\Gamma_s}{2}=|(F(z)/z)'(0)|\le C_\phi''\frac{\delta}{r}=C_\rho\delta L^\alpha$.
+\end{proof}
+
+\subsection{Constructive Lower Bound via Fractional Nilpotent Shift Matrix Pencils}
+
+Fix $\alpha=\frac{2}{\pi}\arctan\rho\in(0,1)$, $L=\ln(1/\delta)$, $m=\lceil L^4\rceil$, and $\kappa=\frac{1}{4}$. Let $S_m$ be the $m\times m$ unilateral nilpotent shift, $b=m^{-1/2}(1,\ldots,1)^T$, and define the real $(m+1)\times(m+1)$ causal pencil
+\begin{equation}
+  \begin{aligned}
+  H_m &:= C_m(I-S_m)^\alpha = C_m\sum_{j=0}^{m-1}(-1)^j\binom{\alpha}{j}S_m^j,
+  \qquad C_m := 4\!\left(\frac{m}{\kappa L}\right)^\alpha,\\
+  \mathcal{H} &:= \begin{pmatrix}0&0\\0&H_m\end{pmatrix},
+  \qquad
+  D := \begin{pmatrix}\delta&\sqrt{\delta}\,b^T\\\sqrt{\delta}\,b&I_m\end{pmatrix},
+  \qquad V := I_{m+1}-D.
+  \end{aligned}
+  \label{eq:frac_pencil}
+\end{equation}
+
+\begin{proof}[Proof of lower bound in Theorem~\ref{thm:kato_phase_diagram} ($0<\rho<\infty$)]
+The nontrivial eigenvalues of $D$ are $0$ and $1+\delta$, so $V=V^T$ and $\|V\|_2=1$. Because $(I-S_m)^\alpha$ is the Toeplitz compression of the symbol $(1-e^{i\theta})^\alpha$ (cf.~Kato's fractional-power sector theorem~\cite{Kato:1961}), its numerical range obeys $W(\mathcal{H})\subset\{|\arg z|\le\frac{\pi\alpha}{2}\}$, matching Kato constant $\tan(\frac{\pi\alpha}{2})=\rho$. By Schur complement, $s(w)=(1-\delta)w+\delta w^2 A_m(s(w))$ with $A_m(s):=b^T(H_m+sI)^{-1}b$, giving
+\[
+  \Gamma_s = 2\delta A_m(0)
+  = \frac{2\delta}{C_m}\sum_{j=0}^{m-1}\!\left(1-\frac{j}{m}\right)\frac{\Gamma(j+\alpha)}{\Gamma(\alpha)\Gamma(j+1)}
+  \sim \frac{\kappa^\alpha}{2\Gamma(\alpha+2)}\,\delta L^\alpha.
+\]
+Since $0<\alpha<1$, every off-diagonal coefficient $c_j=C_m(-1)^j\binom{\alpha}{j}$ ($j\ge 1$) of $H_m$ is strictly negative while $c_0=C_m>0$. Expanding $(H_m+sI)^{-1}=(c_0+s)^{-1}(I-\sum_{j\ge 1}\frac{-c_j}{c_0+s}S_m^j)^{-1}$ therefore has nonnegative Neumann coefficients, yielding the exact negative-real-axis maximum-modulus majorant $\sup_{|s|\le r}|A_m(s)|=A_m(-r)$ for all $0\le r<C_m$. With $r_*:=1-\frac{\kappa L}{m}$, the nonnegative Toeplitz coefficients $a_j\ge 0$ of $(H_m-2I)^{-1}=\sum_{j=0}^{m-1}a_j S_m^j$ have generating function $\sum_{j=0}^\infty a_j r^j = (C_m(1-r)^\alpha-2)^{-1}$, so for $|s|\le 2<C_m$ (using $C_m(1-r_*)^\alpha=4$),
+\[
+  |A_m(s)| \le A_m(-2) = \sum_{j=0}^{m-1}\!\left(1-\frac{j}{m}\right)a_j
+  \le r_*^{-m}\sum_{j=0}^\infty a_j r_*^j
+  = \frac{r_*^{-m}}{C_m(1-r_*)^\alpha - 2} = \frac{1}{2}r_*^{-m} \le e^{2\kappa L},
+\]
+so for $\kappa=\frac{1}{4}$, $\delta\sup_{|s|\le 2}|A_m(s)|\le e^{-L/2}=o(1)$. Rouch\'e's theorem on $|s-(1-\delta)w|=\frac{1}{4}$ certifies a unique simple holomorphic sound root for every $|w|\le 1$, giving $R_{\mathrm{phys}}\ge 1$ and $R_{\mathrm{phys}}\Gamma_s \ge c_\rho\,\delta L^\alpha$.
+\end{proof}
+
+\paragraph{Matrix Verification and Sampled Truncated-LP Diagnostic.}
+Direct matrix checks of~\eqref{eq:frac_pencil} at $\alpha=0.5$ ($\kappa=0.25$, $L\in\{6,10,14,20\}$, $m=20L$; note $m$ is linear in $L$ for computational convenience rather than $\lceil L^4\rceil$) confirm $\|V\|_2=1.000000$, coupled attenuation $\Gamma_s = 2 V_{0,\perp} H_m^{-1} V_{\perp,0}$ to relative error $<10^{-11}$, numerical-range sectoriality $\rho_{\mathrm{exact}}\in[0.9638,0.9877] < 1$, and 50-digit Arb confirmation of the negative-axis Toeplitz Rouch\'e inequality at $R_{\mathrm{cert}}=2.000$ (Arb margins $0.24596$ to $0.25000$), yielding $R_{\mathrm{cert}}\Gamma_s/(\delta\sqrt{L}) = 0.3773 \to 0.3765$ (\code{scripts/verify.py}, Check~6a). As a qualitative visualization only (not a certified full-disc witness), Check~6b solves a \emph{sampled degree-90 truncated-polynomial LP} enforcing~\eqref{eq:kato_cone} on $720$ circle angles and $25$ points along each kink diameter across $\delta\in\{10^{-2},10^{-3},10^{-4},10^{-5}\}$ (with the literal $\rho=\infty$ endpoint enforcing only $\ImPart\omega(z)\le|\ImPart z|$; Figure~\ref{fig:kato_phase}b). Evaluated independently on dense kink diameters ($200$ radii on $[0.01,0.995]$) and between collocation points near the boundary circle ($|z|=0.99999$, $2048$ midpoint angles), the worst off-grid violations across $\rho\in\{0.5,1,2,\infty\}$ are $1.05\times 10^{-3}, 5.37\times 10^{-4}, 1.11\times 10^{-3}, 2.05\times 10^{-4}$ on the kink diameters and $7.09\times 10^{-3}, 7.53\times 10^{-3}, 1.89\times 10^{-2}, 2.38\times 10^{-2}$ near the boundary circle, respectively (underscoring that these truncated polynomials are illustrative diagnostics, not certified full-disc functions; doubling the grid at $\rho=1, \delta=10^{-5}$ shifts the objective from $8.3084$ to $8.2940$, a relative change of $1.73\times 10^{-3}$). At $\rho=\infty$, the sampled LP values ($11.408, 14.664, 17.826, 21.149$) lie near the asymptotic Legendre envelope $2\inf_{B\ge 2} F_{C_0}(B)/\delta$ ($11.455, 14.748, 17.954, 21.107$), while the rescaled per-decade increments show $\le 5.1\%$ drift for $\rho=1,2,\infty$ ($1.023, 1.049, 1.051$) and $1.215$ pre-asymptotic drift at $\rho=0.5$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_kato_phase_diagram.pdf}
+\caption{(a) Kato $\rho$-sectorial exponent $\alpha(\rho)=\frac{2}{\pi}\arctan\rho$ (Theorem~\ref{thm:kato_phase_diagram}) interpolating between reversible $O(\delta)$ ($\rho=0$) and unbounded-sectoriality $\delta\ln\frac{1}{\delta}$ ($\rho\to\infty$). (b) Sampled degree-90 truncated Kato LP diagnostic curves across $\rho\in\{0.5,1,2,\infty\}$ compared with the asymptotic Legendre envelope $2\inf_{B\ge 2}F_{C_0}(B)/\delta$, the three-term asymptote (approaching from below), and the reversible $4\delta$ ceiling.}
+\label{fig:kato_phase}
+\end{figure}
+
+% ===========================================================================
+\section{Logarithmic Realizations: Non-Normal Delay Lines, Normal Underdamped Chains, and Open QFT / Holographic Targets}
+\label{sec:delay_line}
+
+Theorem~\ref{thm:kato_phase_diagram} and Theorem~\ref{thm:fixed_N_nogo} establish that realizing full $\delta\ln\frac{1}{\delta}$ sound attenuation within dissipative causal pencils requires \emph{both} diverging algebraic degree ($N\to\infty$) and loss of uniform Kato sectoriality ($\rho\to\infty$). Crucially, $\rho\to\infty$ is an opening-angle condition on $W(H)$, not a requirement that $H$ be non-normal: even a $2\times 2$ real rotation-damping block $H=\bigl(\begin{smallmatrix}a&-b\\b&a\end{smallmatrix}\bigr)$ ($a>0$) is normal ($HH^T=H^TH$) with arbitrary sectorial constant $\rho=|b|/a$. In this section we exhibit explicit families of real causal matrix pencils realizing full logarithmic scaling across all three regimes: strictly coercive non-normal delay-line chains (Theorem~\ref{thm:delay_line}), underdamped pencils with a real, normal, strictly accretive relaxation block (Proposition~\ref{prop:normal_realization}), and accretive all-pass $\arctan$-cascade pencils closing the leading-coefficient gap to the exact universal constant $\frac{4}{\pi}$ (Theorem~\ref{thm:arctan_cascade}).
+
+\subsection{Theorem~\ref{thm:delay_line}: Non-Normal Delay-Line Realization}
+
+Setting $\alpha=1$ and changing the normalization in~\eqref{eq:frac_pencil} to $C:=m/L$ yields a real $(m+1)\times(m+1)$ symmetric-hyperbolic pencil carrying a single right-moving sound mode; taking $(V,\mathcal{H})\oplus(-V,\mathcal{H})$ produces a parity-invariant two-mode sound sector with identical $R_{\mathrm{phys}}$ and $\Gamma_s$ (note this constructs a linear causal PDE system, not a complete nonlinear fluid with stress-energy Ward identities).
+
+\begin{theorem}[Non-Normal Delay-Line Realization of Full-Logarithmic Attenuation]
+\label{thm:delay_line}
+For $L=\ln(1/\delta)$ and $m=\lceil L^4\rceil$, let $H_m:=\frac{m}{L}(I-S_m)$ and define the real $(m+1)\times(m+1)$ symmetric-hyperbolic pencil $(V,\mathcal{H})$ with $D,V,\mathcal{H}$ as in~\eqref{eq:frac_pencil}. Then $V=V^T$, $\|V\|_2=1$, $\RePart H_m=\frac{m}{2L}(2I-S_m-S_m^T)\succ 0$ is strictly coercive with $\lambda_{\min}(\RePart H_m)=\frac{m}{L}(1-\cos\frac{\pi}{m+1})>0$, and the physical sound branch satisfies
+\begin{equation}
+  \Gamma_s = \delta L\!\left(1+\frac{1}{m}\right),
+  \qquad
+  R_{\mathrm{phys}} = 1 + o(1),
+  \qquad
+  R_{\mathrm{phys}}\,\Gamma_s = (1 + o(1))\,\delta\ln\frac{1}{\delta}.
+  \label{eq:delay_line_law}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Strict coercivity of $2I-S_m-S_m^T$ follows for every $m\ge 1$ from the telescoping sum-of-squares identity $\langle x,(2I-S_m-S_m^T)x\rangle = |x_0|^2+|x_{m-1}|^2+\sum_{j=0}^{m-2}|x_j-x_{j+1}|^2>0$ for all $x\in\C^m\setminus\{0\}$. Putting $C:=m/L$, summing the finite geometric and arithmetico-geometric series in $r=(1+s/C)^{-1}$ yields the exact closed form
+\[
+  A_m(s) = \frac{1}{C}\sum_{j=0}^{m-1}\!\left(1-\frac{j}{m}\right)\!\left(1+\frac{s}{C}\right)^{-j-1}
+  = \frac{1}{s} + \frac{(1+s/C)^{-m}-1}{Ls^2}.
+\]
+(At fixed $L>0$, $A_m(s)\to A_{\mathrm{delay}}(s):=\frac{e^{-Ls}-1+Ls}{Ls^2}$ as $m\to\infty$, the continuum delay limit matching the $N\to\infty$, $L=2N\tau$ limit of the finite-$N$ nilpotent-shift kernel~\cite[Eq.~(55)]{Gavassino:2026gzn}.) At $s=0$, $\sum_{j=0}^{m-1}(m-j)=\frac{m(m+1)}{2}$ gives $A_m(0)=\frac{L}{2}(1+\frac{1}{m})$ and $\Gamma_s = 2\delta A_m(0) = \delta L(1+\frac{1}{m})$.
+
+\emph{Lower bound $R_{\mathrm{phys}}\ge 1-o(1)$.} Since $m=\lceil L^4\rceil$, uniformly on $|s|\le 2$ we have $(1+s/C)^{-m}=e^{-Ls}(1+O(L^{-2}))$, and by negative-axis monotonicity $|A_m(s)|\le A_m(-|s|)\le C_1 L e^{L|s|}$. Setting $r_L:=1-\frac{6\ln L}{L}$, for $|w|\le r_L$ and $|s-(1-\delta)w|=\frac{1}{L}$ we have $|s|\le 1-\frac{5\ln L}{L}$, so $\delta|w|^2|A_m(s)|=O(L^{-4})=o(L^{-1})$. Rouch\'e's theorem certifies a unique simple holomorphic sound root inside $|s-(1-\delta)w|<\frac{1}{L}$, proving $R_{\mathrm{phys}}\ge 1-o(1)$.
+
+\emph{Upper bound $R_{\mathrm{phys}}\le 1+o(1)$.} Differentiating $\mathcal{D}(s,w):=s-(1-\delta)w-\delta w^2 A_m(s)=0$ yields the critical-point equations $\mathcal{D}(s,w)=0$ and $1-\delta w^2 A_m'(s)=0$. In the local coordinate $s = -1 + \frac{z}{L}$ ($|z|\le 5$), $m=\lceil L^4\rceil$ gives uniformly
+\[
+  \delta\!\left(1+\frac{s}{C}\right)^{-m} = e^{-z}\big(1+O(L^{-2})\big),
+  \qquad
+  \delta A_m(s) = \frac{e^{-z}}{L}\big(1+O(L^{-1})\big),
+  \qquad
+  \delta A_m'(s) = -e^{-z}\big(1+O(L^{-1})\big).
+\]
+Solving the quadratic $\mathcal{D}(s,w)=0$ for the physical inverse branch $w(s)$ near $s/(1-\delta)$ gives $w(s)=-1+O(L^{-1})$ uniformly on $|z|\le 5$, reducing $1-\delta w(s)^2 A_m'(s)=0$ to $1+e^{-z}+O(L^{-1})=0$. By Hurwitz/Rouch\'e on $|z\mp i\pi|=\frac{1}{2}$, there is a conjugate pair of simple critical points $s_c = -1\pm\frac{i\pi}{L}+O(L^{-2})$ with $|s_c|=1+O(L^{-2})$. Now apply the exact negative-real-axis majorant uniformly on the entire disc $|s|\le |s_c|$: since $(1-|s_c|/C)^{-m} = e^{L|s_c|}(1+O(L^{-2})) = e^L(1+O(L^{-1}))$, we have
+\[
+  \delta\sup_{|s|\le |s_c|} |A_m(s)| = \delta A_m(-|s_c|) = O(L^{-1}).
+\]
+Consequently, the quadratic discriminant $(1-\delta)^2 + 4\delta s A_m(s) = 1 + O(L^{-1})$ never vanishes on $|s|\le|s_c|$, so the rationalized physical inverse branch $w(s) = \frac{2s}{1-\delta+\sqrt{(1-\delta)^2+4\delta s A_m(s)}} = s + O(L^{-1})$ is uniformly holomorphic on the entire closed disc $|s|\le|s_c|$ (including the ray $t\mapsto ts_c$, $t\in[0,1]$) with $w(0)=0$, $w'(0)=(1-\delta)^{-1}$, $w'(s_c)=0$, and $w''(s_c)\ne 0$. By the identity theorem, if the physical sound branch $s(w)$ were holomorphic on an open disc containing $\{w(ts_c) : t\in[0,1]\}$, differentiating $s(w(s))=s$ at $s=s_c$ would give $s'(w(s_c))w'(s_c)=1$, contradicting $w'(s_c)=0$. Hence $R_{\mathrm{phys}} \le \max_{t\in[0,1]}|w(ts_c)| = 1 + O(L^{-1}) = 1 + o(1)$.
+\end{proof}
+
+\paragraph{Reconciliation with Serantes~\cite{Serantes:2026ser} and Arb Rouch\'e Verification.}
+For $H_m=\frac{m}{L}(I-S_m)$, $H_m^{-1}=\frac{L}{m}\sum_{j=0}^{m-1}S_m^j$ has exact spectral norm $\tau_\star=\|H_m^{-1}\|_2 = \frac{L}{2m\sin(\pi/(4m+2))} = \frac{2}{\pi}L(1+O(m^{-1}))$ (a classical triangular-matrix norm; cf.\ Davies--Simon~\cite[Eq.~(1.29)]{Davies:2006ds}). Serantes's upper bound $\Gamma_s\le 2(1-\cs^2)\tau_\star\sim \frac{8}{\pi}\delta L$ holds with headroom over $\Gamma_s=\delta L(1+\frac{1}{m})$, while $R_\star=(2\tau_\star)^{-1}\sim\frac{\pi}{4L}\to 0$ is conservative because non-normal delay amplification enhances $A_m(0)\sim L/2$ while keeping $|w_c|=1+o(1)$ (cf.~\cite{Trefethen:2005}). Table~\ref{tab:delay_line} and Figure~\ref{fig:delay_line}a present finite-$m$ realizations ($m\approx 2L^2$ for tractable verification rather than $\lceil L^4\rceil$) from \code{scripts/verify.py} (Check~7a), where every Rouch\'e inequality is confirmed in 50-digit Arb via the exact closed form of $A_m(s)$ (Arb margins $2.64\times 10^{-3}$ to $4.39\times 10^{-3}$): at $N=1601$ ($L=30$), $R_{\mathrm{cert}}\Gamma_s/\delta=28.683$ reaches $75.1\%$ of the leading term $\frac{4}{\pi}L$ and $62.8\%$ of the asymptotic Legendre envelope $2\inf_{B\ge 2}F_{C_0}(B)/\delta$, approaching $\frac{\pi}{4}\approx 78.5\%$ asymptotically.
+
+\begin{table}[t]
+\centering
+\caption{Non-normal delay-line matrix pencils $H_m=\frac{m}{L}(I-S_m)$ exceeding the reversible $4\delta$ ceiling (\texttt{scripts/verify.py}, Check~7a). Every Rouch\'e lower bound $R_{\mathrm{cert}}$ and $R_{\mathrm{cert}}\Gamma_s/\delta$ is verified in 50-digit Arb via the closed form of $A_m(s)$ (margins $\ge 2.6\times 10^{-3}$) and rounded strictly downward; $R_{\mathrm{crit}}$ is a numerical critical-point estimate. For $N\le 401$, $\|V\|_2$ and $\lambda_{\min}(\RePart H_m)$ are also checked by dense eigensolve; for $N=801,1601$ they follow from the exact tridiagonal formula.}
+\label{tab:delay_line}
+\small
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$L$ & $m$ & $N$ & $\delta=e^{-L}$ & $\tau_\star/L$ & $\lambda_{\min}(\RePart H_m)$ & $R_{\mathrm{cert}}$ & $R_{\mathrm{cert}}\Gamma_s/\delta$ & $R_{\mathrm{crit}}\Gamma_s/\delta$ & $\frac{R_{\mathrm{cert}}\Gamma_s/\delta}{\mathrm{env}(C_0)}$ \\
+\midrule
+$6.0$  & $80$   & $81^\dagger$  & $2.48\times 10^{-3}$  & $0.6406$ & $1.00\times 10^{-2}$ & $0.7470$ & $\mathbf{4.538}$  & $5.864$  & $33.7\%$ \\
+$10.0$ & $200$  & $201^\dagger$ & $4.54\times 10^{-5}$  & $0.6382$ & $2.44\times 10^{-3}$ & $0.8634$ & $\mathbf{8.677}$  & $9.476$  & $45.6\%$ \\
+$14.0$ & $400$  & $401^\dagger$ & $8.32\times 10^{-7}$  & $0.6374$ & $8.77\times 10^{-4}$ & $0.9091$ & $\mathbf{12.759}$ & $13.288$ & $52.1\%$ \\
+$20.0$ & $800$  & $801$         & $2.06\times 10^{-9}$  & $0.6370$ & $3.08\times 10^{-4}$ & $0.9385$ & $\mathbf{18.793}$ & $19.127$ & $57.8\%$ \\
+$30.0$ & $1600$ & $1601$        & $9.36\times 10^{-14}$ & $0.6368$ & $1.03\times 10^{-4}$ & $0.9555$ & $\mathbf{28.683}$ & $28.973$ & $62.8\%$ \\
+\bottomrule
+\multicolumn{10}{@{}l@{}}{\footnotesize $^\dagger$Direct dense matrix $\|V\|_2=1.000000$ and $\lambda_{\min}(\RePart H_m)$ also verified numerically in \texttt{scripts/verify.py}.}
+\end{tabular}
+\end{table}
+
+\subsection{Proposition~\ref{prop:normal_realization}: Full Logarithmic Scaling with Normal Real Matrices}
+
+Inspired by Halmos's normal half-plane dilation~\cite{Halmos:1964}, we show that unbounded Kato sectoriality ($\rho\to\infty$) achieves $\Omega(\delta\ln\frac{1}{\delta})$ \emph{even when $H$ is strictly normal}:
+
+\begin{proposition}[Normal Underdamped Realization of $\Omega(\delta\ln\frac{1}{\delta})$]
+\label{prop:normal_realization}
+For every integer $m\ge 1$, set $\delta:=e^{-m}$ and let $T:=(I-S_m)^{-1}$ be the $m\times m$ upper-triangular all-ones matrix. Define the $(2m)\times(2m)$ block-diagonal real matrix $Y$, its inverse $H$, and the $(2m+1)\times(2m+1)$ real pencil $(V,\mathcal{H})$ by
+\begin{equation}
+  Y := \begin{pmatrix} T + T^T - \tfrac{1}{2}I_m & 0 \\ 0 & T - T^T + \tfrac{1}{2}I_m \end{pmatrix},
+  \qquad H := Y^{-1},
+  \qquad U := \frac{1}{\sqrt{2}}\begin{pmatrix}I_m\\I_m\end{pmatrix},
+  \qquad P := UU^T,
+  \label{eq:normal_pencil_H}
+\end{equation}
+and, with $b=m^{-1/2}(1,\ldots,1)^T$ and $u:=Ub$,
+\begin{equation}
+  D := \begin{pmatrix}\delta & \sqrt{\delta}\,u^T \\ \sqrt{\delta}\,u & P\end{pmatrix},
+  \qquad V := I_{2m+1} - D,
+  \qquad \mathcal{H} := \begin{pmatrix}0 & 0 \\ 0 & H\end{pmatrix}.
+  \label{eq:normal_pencil_V}
+\end{equation}
+Then $V=V^T$, $\|V\|_2=1$, $H$ is strictly \emph{normal} ($HH^T=H^TH$) and strictly coercive ($\RePart H\succ 0$), while its Kato sectorial constant equals $\rho(H) = 2\cot(\frac{\pi}{2m}) = \Theta(m)$. For all $m\ge 60$, the physical sound branch satisfies
+\begin{equation}
+  \Gamma_s = \delta(m+1) = \delta\!\left(\ln\frac{1}{\delta}+1\right),
+  \qquad R_{\mathrm{phys}} \ge \frac{1}{4},
+  \qquad R_{\mathrm{phys}}\,\Gamma_s \ge \frac{1}{4}\,\delta\!\left(\ln\frac{1}{\delta}+1\right).
+  \label{eq:normal_law}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The first block $Y_1:=T+T^T-\frac{1}{2}I_m = J_m+\frac{1}{2}I_m$ ($J_m$ the all-ones matrix, $J_m\succeq 0$) is real symmetric with $Y_1\succeq\frac{1}{2}I_m$ and $\|Y_1\|_2 = m+\frac{1}{2}$. The second block $Y_2:=T-T^T+\frac{1}{2}I_m$ has $\RePart Y_2 = \frac{1}{2}I_m\succ 0$ and skew-symmetric part $S_{\mathrm{skew}}:=T-T^T$ (entries $+1$ above and $-1$ below the diagonal), hence is normal; its $1$-norm and $\infty$-norm both equal $m-\frac{1}{2}$, so $\|Y_2\|_2\le\sqrt{\|Y_2\|_1\|Y_2\|_\infty}=m-\frac{1}{2}$. Consequently $Y$ and $H=Y^{-1}$ are real normal matrices with $\RePart H\succ 0$, $U^TYU = \frac{1}{2}(Y_1+Y_2)=T$, and $\|Y\|_2 = \max(\|Y_1\|_2,\|Y_2\|_2) = m+\frac{1}{2} \le 2m$. Moreover, since $Y_1$ is real symmetric positive definite and the anti-periodic Fourier vectors $v_k = (\omega_k^j)_{j=0}^{m-1}$ with $\omega_k:=e^{i\theta_k}$, $\theta_k:=\frac{(2k-1)\pi}{m}$ ($\omega_k^m=-1$, $k=1,\ldots,m$) satisfy $S_{\mathrm{skew}}v_k = (\sum_{r=1}^{m-1}\omega_k^r)v_k = \frac{1+\omega_k}{1-\omega_k}v_k = i\cot(\frac{\theta_k}{2})v_k$, the exact Kato sectorial constant is $\rho(H)=\rho(Y)=\|(\RePart Y_2)^{-1/2} S_{\mathrm{skew}} (\RePart Y_2)^{-1/2}\|_2 = 2\cot(\frac{\pi}{2m})$. Because $P=UU^T$ is an orthogonal projection with $Pu=u$ and $\|u\|_2=1$, the nontrivial eigenvalues of $D$ are $0, 1$, and $1+\delta$, so $V=V^T$ and $\|V\|_2=1$.
+
+In rotated variables $F:=w-s$, Schur complement gives $F = \delta w - \delta w^2 u^T(H+wP-FI)^{-1}u$. Evaluating at $w=0$ yields $\Gamma_s = 2\delta u^TYu = 2\delta b^TTb = \delta(m+1)$. For any $w\in\C$ with $|w|\le\frac{1}{4}$, the Woodbury identity gives $(H+wP)^{-1} = Y - wYU(I+wT)^{-1}U^TY$. Since $T=(I-S_m)^{-1}$,
+\[
+  (I+wT)^{-1} = (I-S_m)\big((1+w)I-S_m\big)^{-1}
+  = \frac{1}{1+w}I - \frac{w}{(1+w)^2}\sum_{j=1}^{m-1}\frac{S_m^j}{(1+w)^{j-1}},
+\]
+so by the triangle inequality (using $|1+w|\ge\frac{3}{4}$, $|w|\le\frac{1}{4}$, $\|S_m^j\|_2=1$) we obtain the exact bound
+\[
+  \sup_{|w|\le 1/4}\|(I+wT)^{-1}\|_2 \le \frac{4}{3} + \frac{4}{9}\sum_{k=0}^{m-2}\left(\frac{4}{3}\right)^k = \left(\frac{4}{3}\right)^m,
+\]
+and hence $\sup_{|w|\le 1/4}\|(H+wP)^{-1}\|_2 \le 2m + m^2(4/3)^m =: M_m$. Because $e^{-1/2}\cdot\frac{4}{3}(1+\frac{1}{m})^2 < 0.97 < 1$ for all $m\ge 11$, the sequence $m\mapsto\sqrt{\delta}M_m = e^{-m/2}(2m+m^2(4/3)^m)$ is strictly decreasing for all $m\ge 11$; since $\sqrt{\delta}M_{60} < 0.011 < \frac{1}{2}$ (explicitly checked in 100-digit Arb at $m=60,100,160$ in \code{scripts/verify.py}, Check~7b), $\sqrt{\delta}M_m < 0.011 < \frac{1}{2}$ holds for \emph{every} integer $m\ge 60$. By Neumann series on $|F|\le\sqrt{\delta}$, $\|(H+wP-FI)^{-1}\|_2 \le M_m/(1-\sqrt{\delta}M_m)$, so on $|F|=\sqrt{\delta}$ the right-hand side of $F=\delta w-\delta w^2 u^T(H+wP-FI)^{-1}u$ is bounded in modulus by $\frac{1}{4}\delta+\frac{1}{16}\delta M_m/(1-\sqrt{\delta}M_m) < \sqrt{\delta}$. Rouch\'e's theorem yields a unique simple analytic sound branch throughout $|w|\le\frac{1}{4}$, proving $R_{\mathrm{phys}}\ge\frac{1}{4}$ and~\eqref{eq:normal_law} along the sequence $\delta=e^{-m}$ ($m\ge 60$).
+\end{proof}
+
+Numerically (\code{scripts/verify.py}, Check~7b), at $m=60,100,160$ ($N=121,201,321$) the model's exact conserved-entry speed deficit $\delta=e^{-m}$ is held and checked in 100-digit Arb (resolving $\delta=e^{-160}\approx 3.26\times 10^{-70}$ without float64 loss, alongside 100-digit Arb scalar Woodbury--Rouch\'e bounds $R_{\mathrm{phys}}\Gamma_s/\delta \ge 15.25, 25.25, 40.25$), paired with float64 matrix consistency checks ($\|HH^T-H^TH\|_F < 10^{-12}$, $\|V\|_2=1.000000$, coupled attenuation $\Gamma_s = 2 V_{0,\perp} H^{-1} V_{\perp,0}$ matching $\delta(m+1)$ to relative error $<10^{-11}$, $\rho(H) = 2\cot(\frac{\pi}{2m}) = 76.38, 127.31, 203.71$).
+
+\subsection{Theorem~\ref{thm:arctan_cascade}: Closing the Leading-Coefficient Gap to Exact \texorpdfstring{$\frac{4}{\pi}$}{4/pi} via All-Pass \texorpdfstring{$\arctan$}{arctan}-Cascade Pencils}
+\label{sec:arctan_cascade}
+
+The delay-line chain of Theorem~\ref{thm:delay_line} generates an approximately exponential transfer function $e^{-Ls}$, achieving $\frac{\pi}{4}\approx 78.5\%$ of Theorem~\ref{thm:exact_constant}'s leading coefficient $\frac{4}{\pi}$. Using classical Liv\v{s}ic--Potapov all-pass/characteristic-function cascade realization~\cite{Potapov:1955,Livsic:1973}, replacing the delay line with a passive rational all-pass cascade approximating $Q_L(s)=\exp(-\frac{4L}{\pi}\arctan s)$ enhances the zero-frequency derivative from $L$ to $\frac{4L}{\pi}$ while preserving the interior exponential bound $|\RePart\arctan s|\le\arctan r < \frac{\pi}{4}$ on $|s|\le r<1$, closing the leading-coefficient gap completely across unrestricted finite-dimensional causal dissipative pencils:
+
+\begin{theorem}[Sharp Leading Constant $\frac{4}{\pi}$ for Unrestricted Causal Dissipative Pencils]
+\label{thm:arctan_cascade}
+For every $\delta=e^{-L}\in(0,1)$, let $n:=\lceil L^2\rceil$, $k:=\lceil L\rceil$, and $t_j:=(j-\frac{1}{2})/k$ ($j=1,\ldots,k$). Define the $2k\times 2k$ real skew-symmetric oscillator matrix $J:=\bigoplus_{j=1}^k \bigl(\begin{smallmatrix}0 & -1/t_j \\ 1/t_j & 0\end{smallmatrix}\bigr)$ and vector $u\in\R^{2k}$ with blocks $u_j:=(\sqrt{\frac{2L}{\pi nk}}\,\frac{1}{t_j},\,0)^T$, and form the $(2nk)\times(2nk)$ real block lower-triangular cascade $H$ with diagonal blocks $J+uu^T$ and strictly lower-triangular blocks $2uu^T$. Set $b_0:=\mathbf{1}_n\otimes(J^{-1}u)$, $D:=b_0^T b_0=\frac{2L}{\pi}$, $b:=b_0/\sqrt{D}$ ($\|b\|_2=1$), and define the $(2nk+1)\times(2nk+1)$ real pencil $(V,\mathcal{H})$ with $D_{\mathrm{vel}}, V, \mathcal{H}$ as in~\eqref{eq:frac_pencil}. Then $V=V^T$, $\|V\|_2=1$, $H$ is accretive with exact rank-$1$ symmetric part $\RePart H = vv^T\succeq 0$ ($v:=\mathbf{1}_n\otimes u$), and the physical sound branch satisfies
+\begin{equation}
+  \Gamma_s = \frac{4}{\pi}\,\delta L = \frac{4}{\pi}\,\delta\ln\frac{1}{\delta},
+  \qquad
+  \liminf_{\delta\downarrow 0} R_{\mathrm{phys}} \ge 1.
+  \label{eq:arctan_cascade_law}
+\end{equation}
+Combining~\eqref{eq:arctan_cascade_law} with Theorem~\ref{thm:exact_constant} yields the exact leading-order matching law over unrestricted finite-dimensional causal dissipative pencils:
+\begin{equation}
+  \mathcal{E}_{\mathrm{pencil},\infty}(1-\delta) = \left(\frac{4}{\pi} + o(1)\right)\delta\ln\frac{1}{\delta}
+  \qquad (\delta\downarrow 0).
+  \label{eq:pencil_exact_leading}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Because $J^T=-J$, every $(r,\ell)$ block of $\frac{1}{2}(H+H^T)$ equals $uu^T$, so $\RePart H = vv^T\succeq 0$. Directly, $J_j^{-1}u_j = (0,-\sqrt{\frac{2L}{\pi nk}})^T$, giving $b_0^Tb_0 = n\sum_{j=1}^k\frac{2L}{\pi nk}=\frac{2L}{\pi}=D$, and $(sI+J_j)^{-1}$ has $(1,1)$ entry $\frac{t_j^2 s}{1+t_j^2s^2}$, so
+\[
+  g(s) := u^T(sI+J)^{-1}u = \frac{2L}{\pi nk}\sum_{j=1}^k \frac{s}{1+t_j^2 s^2}.
+\]
+Since $u^TJ^{-1}u=0$ by skew-symmetry, $Hb_0 = v$ and $H^Tb_0 = -v$. Solving $(H+sI)x=v$ block-by-block with $y_r:=u^Tx_r$ and $S_r:=\sum_{\ell=1}^r y_\ell$ gives $(1+g(s))y_r = g(s)(1-2S_{r-1})$, whence $1-2S_r = \frac{1-g(s)}{1+g(s)}(1-2S_{r-1})$ and by induction $1-2v^T(H+sI)^{-1}v = Q(s):=\big(\frac{1-g(s)}{1+g(s)}\big)^n$. Applying the resolvent identity $(H+sI)^{-1}=\frac{1}{s}I-\frac{1}{s}(H+sI)^{-1}H$ twice (using $Hb_0=v$, $H^Tb_0=-v$, and $b_0^Tv=0$) yields
+\[
+  A(s) := b^T(H+sI)^{-1}b = \frac{1}{s} + \frac{Q(s)-1}{2Ds^2}.
+\]
+Expanding $g(s)=\frac{2L}{\pi n}s+O(s^3)$ gives $Q(s)=1-2Ds+2D^2s^2+O(s^3)$, hence $A(0)=D=\frac{2L}{\pi}$ and $\Gamma_s = 2\delta A(0) = \frac{4}{\pi}\delta L$.
+
+Now fix any $r\in(0,1)$ and set $r':=\frac{1+r}{2}\in(r,1)$. On $|s|\le r'$, every denominator obeys $|1+t_j^2s^2|\ge 1-(r')^2>0$, so midpoint quadrature of $t\mapsto\frac{s}{1+t^2s^2}$ on $[0,1]$ yields uniformly
+\[
+  g(s) = \frac{2L}{\pi n}\big(\arctan s + O_{r'}(k^{-2})\big) = O_{r'}(L^{-1}).
+\]
+For all sufficiently large $L$, $|g(s)|<\frac{1}{2}$ on $|s|\le r'$, so $Q(s)$ and $A(s)$ are holomorphic on $|s|\le r'$ (with removable singularity at $s=0$) and $\ln Q(s) = n\ln\frac{1-g(s)}{1+g(s)} = -\frac{4L}{\pi}\arctan s + O_{r'}(L^{-1})$. For $s=r'e^{i\theta}$, $\tan(2\RePart\arctan s)=\frac{2r'\cos\theta}{1-(r')^2}\in[-\tan(2\arctan r'),\tan(2\arctan r')]$, so $|\RePart\arctan s|\le\arctan r'<\frac{\pi}{4}$ on $|s|=r'$. Thus
+\[
+  \delta\sup_{|s|=r'}|Q(s)| \le C_{r'}\exp\!\left(-\left(1-\frac{4\arctan r'}{\pi}\right)L\right) \longrightarrow 0
+  \qquad (L\to\infty).
+\]
+By the maximum modulus principle, $\delta\sup_{|s|\le r'}|A(s)| = \delta\sup_{|s|=r'}|A(s)| \le \frac{\delta}{r'}+\frac{\delta(\sup_{|s|=r'}|Q(s)|+1)}{2D(r')^2}\to 0$. Applying Rouch\'e's theorem to $s-(1-\delta)w-\delta w^2 A(s)=0$ on $|s-(1-\delta)w|=\frac{1-r}{4}$ for every $|w|\le r$ (where $|s|\le r'$) yields a unique simple holomorphic sound branch on $|w|\le r$ for all sufficiently large $L$, proving $\liminf_{\delta\downarrow 0} R_{\mathrm{phys}}\ge r$. Since $r\in(0,1)$ is arbitrary, sending $r\uparrow 1^-$ gives~\eqref{eq:arctan_cascade_law} and~\eqref{eq:pencil_exact_leading}.
+\end{proof}
+
+Direct float64 matrix consistency checks (\code{scripts/verify.py}, Check~7c) at $(L,n,k)=(6,12,5)$ ($N=121$) and $(10,20,8)$ ($N=321$) confirm $\|V\|_2=1.000000$, exact rank-$1$ accretivity $\|\RePart H - vv^T\|_F < 10^{-11}$, exact coupled attenuation $2V_{0,\perp}H^{-1}V_{\perp,0}/\delta = \frac{4}{\pi}L$ (relative error $<10^{-11}$), and transfer-identity agreement $<10^{-11}$ on complex points, while 50-digit complex-Arb (\code{flint.acb}) circle-covering Rouch\'e checks at $L=30, 60, 150$ ($n=L^2, k=L$) certify $R_{\mathrm{cert}} = 0.80, 0.88, 0.94$ (reaching $94.0\%$ of $\frac{4}{\pi}\delta L$, well above the delay-line $\frac{\pi}{4}\approx 78.5\%$ limit).
+
+Combining Theorem~\ref{thm:arctan_cascade} with Egerv\'ary's finite orthogonal power dilation~\cite[Theorem~1.3]{Levy:2014ls} (cf.\ the finite-order dilation framework of~\cite{Whetstone:2026c}) shows that the leading coefficient $\frac{4}{\pi}$ remains asymptotically sharp when the nonhydrodynamic relaxation block is required to be \emph{real, normal, and strictly accretive}. (This normality refers only to the relaxation block: the full conserved-plus-nonhydrodynamic relaxation operator $\mathcal{H}$ has a zero block and is not strictly accretive, and for real $k$ the complete generator $T(k)=kV-i\mathcal{H}$ satisfies $[T(k),T(k)^\dagger]=[\mathcal{H},\mathcal{H}^\dagger]+ik[V,\mathcal{H}+\mathcal{H}^\dagger]$, which is generally nonzero for these coupled constructions.)
+
+\begin{corollary}[Sharp Leading Constant $\frac{4}{\pi}$ with a Normal Strictly Accretive Relaxation Block]
+\label{cor:normal_exact_leading}
+Let $\mathcal{E}_{\mathrm{normal}}(\cs)$ denote the supremum of $R_{\mathrm{phys}}\Gamma_s$ over finite-dimensional causal dissipative pencils $kV-i\mathcal{H}$ ($V=V^T$, $\|V\|_2\le 1$) whose nonhydrodynamic relaxation block $\widetilde{H}$ is real, normal ($\widetilde{H}\widetilde{H}^T=\widetilde{H}^T\widetilde{H}$), and strictly accretive ($\RePart\widetilde{H}\succ 0$). Then
+\begin{equation}
+  \lim_{\delta\downarrow 0}\frac{\mathcal{E}_{\mathrm{normal}}(1-\delta)}{\delta\ln(1/\delta)}
+  = \lim_{\delta\downarrow 0}\frac{\mathcal{E}_{\mathrm{pencil},\infty}(1-\delta)}{\delta\ln(1/\delta)}
+  = \frac{4}{\pi},
+  \qquad\text{equivalently}\qquad
+  \mathcal{E}_{\mathrm{pencil},\infty}(1-\delta)-\mathcal{E}_{\mathrm{normal}}(1-\delta) = o\!\left(\delta\ln\tfrac{1}{\delta}\right).
+  \label{eq:normal_exact_leading}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Fix any $r\in(0,1)$ and let $(H,b)$ be the accretive $\arctan$-cascade of Theorem~\ref{thm:arctan_cascade} at $L=\ln(1/\delta)$ ($n=\lceil L^2\rceil, k=\lceil L\rceil$). Set $\gamma:=L^{-2}$, $T:=(H+\gamma I)^{-1}$, and $C:=\gamma T-I$. Accretivity $\RePart H\succeq 0$ gives $T^T(H+H^T)T = T+T^T-2\gamma T^TT\succeq 0$, so $\RePart T\succeq \gamma T^TT$ and $C^TC = I - 2\gamma\RePart T + \gamma^2 T^TT \preceq I - \gamma^2 T^TT \prec I$; hence $\|C\|_2<1$. Choose $a\in(\|C\|_2,1)$ and set $X:=C/a$ ($\|X\|_2<1$). By Egerv\'ary's real finite orthogonal power dilation~\cite[Theorem~1.3]{Levy:2014ls}, for every integer $K\ge 1$ there exist a finite real orthogonal matrix $O_K$ of size $(K+2)\dim(H)$ and an isometric inclusion $U$ ($U^TU=I$) such that $U^TO_K^j U = (C/a)^j$ for $0\le j\le K$. Define
+\[
+  Y_K := \frac{I + a O_K}{\gamma},
+  \qquad
+  \widetilde{H}_K := Y_K^{-1}.
+\]
+Because $O_K$ is real orthogonal with $a<1$, $\widetilde{H}_K$ is real normal and invertible; on each eigenvalue $e^{i\theta}$ of $O_K$, $\RePart\frac{\gamma}{1+ae^{i\theta}} = \gamma\frac{1+a\cos\theta}{1+2a\cos\theta+a^2}$ decreases monotonically in $\cos\theta\in[-1,1]$ and attains its minimum at $\theta=0$, yielding $\RePart\widetilde{H}_K\succeq\frac{\gamma}{1+a}I\succ 0$. By the binomial theorem, $U^TY_K^j U = \gamma^{-j}\sum_{\ell=0}^j\binom{j}{\ell}C^\ell = T^j$ for all $0\le j\le K$.
+
+Form the projected causal pencil of Proposition~\ref{prop:normal_realization} with $P:=UU^T$ and $u:=Ub$, and define the compressed resolvent $Z_K(F):=U^T(\widetilde{H}_K-FI)^{-1}U = U^TY_K(I-FY_K)^{-1}U$ alongside $Z(F):=(H+(\gamma-F)I)^{-1}=T(I-FT)^{-1}$. Since $\|Y_K\|_2 < 2/\gamma$ and $\|T\|_2 < 2/\gamma$, on $|F|\le\gamma/4$ both Neumann series converge with $\|FY_K\|_2, \|FT\|_2 < \frac{1}{2}$ and agree through order $K-1$, giving the uniform geometric tail bound $\|Z_K(F)-Z(F)\|_2 \le \frac{8}{\gamma}2^{-K}\to 0$ as $K\to\infty$. By the Woodbury identity,
+\[
+  u^T(\widetilde{H}_K + wP - FI)^{-1}u = b^T Z_K(F)\big(I + w Z_K(F)\big)^{-1}b,
+\]
+while the limiting expression equals $b^TZ(F)(I+wZ(F))^{-1}b = b^T(H+(\gamma+w-F)I)^{-1}b = A(\gamma+w-F)$. For all sufficiently large $L$, $|\gamma+w-F|\le\frac{1+r}{2}<1$ throughout the compact set $\{|w|\le r,\;|F|\le\gamma/4\}$, where Theorem~\ref{thm:arctan_cascade} ensures $I+wZ(F)$ is invertible and $\delta\sup|A(\gamma+w-F)|\le C_r e^{-c_r L}=o(\gamma)$. Choosing $K=K(L)$ large enough so $Z_K$ approximates $Z$ uniformly on $|F|\le\gamma/4$ preserves invertibility of $I+wZ_K(F)$ and bounds $\delta|w|^2|u^T(\widetilde{H}_K+wP-FI)^{-1}u|\le 2C_r e^{-c_r L} < \frac{\gamma}{8}$ on $|F|=\frac{\gamma}{4}$. Rouch\'e's theorem on $F = \delta w - \delta w^2 u^T(\widetilde{H}_K+wP-FI)^{-1}u$ along $|F|=\frac{\gamma}{4}$ certifies a unique simple holomorphic sound root on $|w|\le r$, giving $R_{\mathrm{phys}}\ge r$. At $w=0$, $j=1$ power matching gives $\Gamma_s = 2\delta u^T\widetilde{H}_K^{-1}u = 2\delta b^TTb = 2\delta A(\gamma) = \frac{4}{\pi}\delta L(1+O(L^{-1}))$ (since $D\gamma=\frac{2}{\pi L}=O(L^{-1})$ in $A(\gamma)=\frac{1}{\gamma}+\frac{Q(\gamma)-1}{2D\gamma^2}$). Sending $r\uparrow 1^-$ and pairing with Theorem~\ref{thm:exact_constant} yields~\eqref{eq:normal_exact_leading}.
+\end{proof}
+
+Check~7d in \code{scripts/verify.py} confirms the finite orthogonal dilation directly on an illustrative $\arctan$-cascade across $K=1,3,7,15$ (orthogonality $<10^{-11}$, relative normality $\|\widetilde{H}_K\widetilde{H}_K^T-\widetilde{H}_K^T\widetilde{H}_K\|_F/\|\widetilde{H}_K\|_F^2 < 10^{-12}$, strict coercivity $\ge\frac{\gamma}{1+a}$, exact $j=1$ attenuation match, and exponential decay of the sampled Woodbury transfer error $4.06\times 10^{-1}\to 8.60\times 10^{-11}$) and verifies $A(L^{-2})/(2L/\pi) = 0.98602, 0.99297, 0.99718, 0.99958\to 1$ in 50-digit Arb across $L=30,60,150,1000$. Together, Theorems~\ref{thm:reversible_nogo}, \ref{thm:kato_phase_diagram}, \ref{thm:delay_line}, \ref{thm:arctan_cascade}, Proposition~\ref{prop:normal_realization}, and Corollary~\ref{cor:normal_exact_leading} resolve the operator-theoretic leading-order picture completely: self-adjoint reversible relaxation ($\rho=0$) is capped at $4\delta$; uniform sectoriality ($0<\rho<\infty$) gives $\delta L^{\frac{2}{\pi}\arctan\rho}$; and unbounded sectoriality ($\rho\to\infty, N\to\infty$) attains the exact universal leading constant $\frac{4}{\pi}\delta L$ in the limit $\delta\downarrow 0$, even when the nonhydrodynamic relaxation block is real, normal, and strictly accretive (while whether finite pencils also match the subleading $\frac{4}{\pi}\delta\ln L$ term remains open).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_delay_line_breach.pdf}
+\caption{(a) Explicit real non-normal delay-line pencils (Theorem~\ref{thm:delay_line}, 50-digit Arb Rouch\'e) exceed the reversible $4\delta$ ceiling already at $N=81$ and approach $\frac{\pi}{4}\approx 78.5\%$ of the leading $\frac{4}{\pi}\delta L$ term asymptotically (plotted against the leading-order Legendre surrogate); the $\alpha=\frac{1}{2}$ fractional shift pencil with prescribed cap $\rho=1$ grows as $\sqrt{L}$. (b) Reversible models (1+1d relativistic Boltzmann RTA cut-edge scale $\kappa_{\mathrm{cut}}$ and 1-pole passive Stieltjes bath) obey $R_{\mathrm{phys}}\Gamma_s\le 4\delta$ (Theorem~\ref{thm:reversible_nogo}).}
+\label{fig:delay_line}
+\end{figure}
+
+\subsection{Unitary Relativistic QFT and Holographic Black Branes}
+\label{sec:qft_holography}
+
+Whether any \emph{unitary relativistic QFT} or \emph{holographic black brane} achieves $\delta\ln\frac{1}{\delta}$ sound attenuation remains open (see~\cite{Hippert:2024hnr} for microscopic constraints on near-luminal sound and Moore~\cite{Moore:2024mo} for a concrete $O(N)$ scalar QFT test bed with $\cs\to 1$ and diverging relaxation time $\tau_\pi$ from Goldstone long-time tails). Two observations sharpen the holographic landscape:
+\begin{enumerate}
+  \item \emph{Conditional zero-chemical-potential KSS radius collapse.} In any $(3+1)$d zero-chemical-potential ($\epsilon+P=Ts$) two-derivative holographic plasma with $\eta/s = \frac{1}{4\pi}$~\cite{Kovtun:2004de} that can approach $\cs\to 1^-$ at fixed $T>0$ (recall that while $\cs^2\le\frac{1}{3}$ was conjectured for simple $\mu=0$ holographic equations of state~\cite{Cherman:2009ccn}, known strongly coupled holographic models can exceed $\frac{1}{3}$, e.g.~\cite{Anabalon:2017eri}), $\Gamma_s = \frac{\frac{4}{3}\eta+\zeta}{Ts}\ge\frac{1}{3\pi T}$ stays bounded below at fixed $T>0$. Theorem~\ref{thm:exact_constant} then reads in reverse as an asymptotic ceiling on $R_{\mathrm{phys}}$:
+  \[
+    R_{\mathrm{phys}} \le 3\pi T\cdot\frac{4}{\pi}\,\delta\ln\!\left(\frac{32}{\pi\,\delta}\ln\frac{1}{\delta}\right) + o(T\delta)
+    = 12\,T\,\delta\ln\!\left(\frac{32}{\pi\,\delta}\ln\frac{1}{\delta}\right) + o(T\delta) \longrightarrow 0
+    \qquad (\text{fixed } T>0,\;\mu=0,\;\delta\downarrow 0).
+  \]
+  \item \emph{Second-sheet resonances bypass first-sheet numerical range.} In unitary QFT and holography, hydrodynamic poles are resonances analytically continued across continuous spectra or defined by ingoing horizon boundary conditions (whose quasinormal-mode operators are strongly non-normal~\cite{Arean:2023ejh}), so Theorem~\ref{thm:reversible_nogo}'s first-sheet no-go does not automatically extend to them. A concrete target is a near-luminal black-brane family (e.g.\ cold dense $\mu\gg T$ or $(1+1)$d without shear viscosity) whose quasinormal spectrum mimics either the non-normal delay kernel (Theorem~\ref{thm:delay_line}) or the normal underdamped mode tower (Proposition~\ref{prop:normal_realization}).
+\end{enumerate}
+
+% ===========================================================================
+\section{Supplementary Formal Checks, Numerical Verification, and Authorship Disclosure}
+\label{sec:verification}
+
+\paragraph{Supplementary Lean~4 Package.}
+The zero-dependency package \code{lean/StiffSoundPhaseDiagram.lean} builds cleanly under \code{leanprover/lean4:v4.36.0} with zero external imports (no Mathlib), zero \code{sorry}, zero \code{native\_decide}, and zero compiler warnings. \code{lean/StiffSoundPhaseDiagram/AxiomAudit.lean} prints axiom dependencies via \code{\#print axioms} for $34$ supplementary declarations (all using at most \code{[propext, Classical.choice, Quot.sound]}). Its scope is strictly supplementary: it checks selected algebraic identities, finite-sum formulas, all-$m$ discrete coercivity (\code{delay\_line\_strictly\_coercive}), and $10$ conditional integer-arithmetic bracket checks (included among the $34$ declarations, conditional on externally supplied decimal brackets for $\pi, e, \ln(32/\pi)$ and externally computed Rouch\'e radii). The complex-analytic, measure-theoretic, and transcendental theorems (Proposition~\ref{prop:reduction}, Theorems~\ref{thm:strong_duality}, \ref{thm:exact_constant}, \ref{thm:reversible_nogo}, \ref{thm:fixed_N_nogo}, \ref{thm:kato_phase_diagram}, \ref{thm:delay_line}, \ref{thm:arctan_cascade}, and Propositions~\ref{prop:CN_order}, \ref{prop:normal_realization}) are proved classically in Sections~\ref{sec:strong_duality}--\ref{sec:delay_line} and are \emph{not} formalized in Lean.
+
+\paragraph{Python~3 Verification Suite.}
+Running \code{python3 -B -O scripts/verify.py} (zero bare \code{assert} statements) executes all $7$ checks and writes \code{certs/verification\_receipt.json}, cleanly distinguishing interval-certified feasible witnesses/scalar Rouch\'e bounds, float64 matrix consistency checks, and sampled diagnostics (see \code{THEOREM\_MAP.json}): 50-digit \code{mpmath} constant and reversible-ceiling checks (Check~1); 50-digit Arb order-12 Taylor-model interval-certified feasible strip witnesses on $[0,\infty)$ using exact Arb endpoint hulls, Arb-certified sign/length checks, and outward decimal rounding (Checks~2 and~4); float64 Lipschitz branch-and-bound + Simpson Fej\'er numerical estimates (Check~3); reversible RTA cut-edge scale ($a_{\mathrm{kin}}=\kappa+10^{-12}$) and 1-pole Stieltjes checks (Check~5); 50-digit Arb scalar Toeplitz Rouch\'e + float64 matrix consistency checks for the $\alpha=\frac{1}{2}$ ($\rho\le 1$) fractional shift pencil and a qualitative sampled degree-90 truncated Kato LP diagnostic with literal $\rho=\infty$ endpoint and dense kink/near-boundary residual reporting (Check~6); and 50-digit/100-digit Arb scalar Rouch\'e + float64 matrix consistency checks for delay-line pencils, normal underdamped pencils (exact speed deficit $\delta=e^{-m}$ bound in 100-digit Arb), sharp $\frac{4}{\pi}$ all-pass $\arctan$-cascade pencils (50-digit \code{acb} full-circle Rouch\'e), and finite orthogonal power-dilation convergence (Check~7). Running \code{python3 -B -O scripts/test\_verify\_negative.py} runs $49$ negative controls strictly raising \code{VerificationError} (including interior-dip dual combs, $-10^{-400}$ underflow and length-mismatch rejection, insufficient series-precision caps, zero/negative/truncated and endpoint-only arc coverings, unbound extreme-$\delta$ overrides, ambiguous \code{check\_matrix=False} overrides, dimensionally inconsistent Stieltjes inputs, complex non-Hermitian velocity overrides across all four pencil verifiers, mutated Check~6 Kato exponents, and mutated $V_{\perp,\perp}$ / $V_{00}$ pencils); these are targeted regression tests for known failure modes and do not by themselves establish general verifier soundness.
+
+\paragraph{Acknowledgments and Authorship Disclosure.}
+The all-pass $\arctan$-cascade realization (Theorem~\ref{thm:arctan_cascade}), its Egerv\'ary finite orthogonal power-dilation closure for pencils with a real normal strictly accretive relaxation block (Corollary~\ref{cor:normal_exact_leading}), and several verifier hardenings were prompted by automated independent AI refereeing of earlier drafts; every resulting argument was re-derived and re-checked before inclusion. Analytical derivations, manuscript drafting, the supplementary Lean~4 package, and the Python~3 verification and figure-generation scripts were produced primarily via AI-assisted mathematical research workflows under human direction and oversight. Independent line-by-line human verification of every analytic step has not been performed; all mathematical claims rest solely on the explicit proofs in this paper and the independently reproducible verification artifacts in the accompanying archive.
+
+\begingroup
+\small
+\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{Heller:2022ejw}
+M.~P.~Heller, A.~Serantes, M.~Spali\'nski, and B.~Withers,
+``Rigorous bounds on transport from causality,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{130} (2023) 261601,
+\href{https://arxiv.org/abs/2212.07434}{arXiv:2212.07434 [hep-th]}.
+
+\bibitem{Heller:2023jtd}
+M.~P.~Heller, A.~Serantes, M.~Spali\'nski, and B.~Withers,
+``The space of transport coefficients allowed by causality'' (``The Hydrohedron: Bootstrapping Relativistic Hydrodynamics''),
+\emph{Nature Physics} \textbf{20} (2024) 1948--1954,
+\href{https://arxiv.org/abs/2305.07703}{arXiv:2305.07703 [hep-th]}.
+
+\bibitem{Grozdanov:2019uhi}
+S.~Grozdanov, P.~K.~Kovtun, A.~O.~Starinets, and P.~Tadi\'c,
+``The complex life of hydrodynamic modes,''
+\emph{JHEP} \textbf{11} (2019) 097,
+\href{https://arxiv.org/abs/1904.12862}{arXiv:1904.12862 [hep-th]}.
+
+\bibitem{Grozdanov:2020gr}
+S.~Grozdanov,
+``Bounds on transport from univalence and pole-skipping,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{126} (2021) 051601,
+\href{https://arxiv.org/abs/2008.00888}{arXiv:2008.00888 [hep-th]}.
+
+\bibitem{Kovtun:2004de}
+P.~Kovtun, D.~T.~Son, and A.~O.~Starinets,
+``Viscosity in strongly interacting quantum field theories from black hole physics,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{94} (2005) 111601,
+\href{https://arxiv.org/abs/hep-th/0405231}{arXiv:hep-th/0405231}.
+
+\bibitem{Cherman:2009ccn}
+A.~Cherman, T.~D.~Cohen, and A.~Nellore,
+``A bound on the speed of sound from holography,''
+\emph{Phys.\ Rev.\ D} \textbf{80} (2009) 066003,
+\href{https://arxiv.org/abs/0905.0903}{arXiv:0905.0903 [hep-th]}.
+
+\bibitem{Anabalon:2017eri}
+A.~Anabal\'on, T.~Andrade, D.~Astefanesei, and R.~Mann,
+``Universal formula for the holographic speed of sound,''
+\emph{Phys.\ Lett.\ B} \textbf{781} (2018) 547--552,
+\href{https://arxiv.org/abs/1702.00017}{arXiv:1702.00017 [hep-th]}.
+
+\bibitem{Delacretaz:2021qqu}
+L.~V.~Delacr\'etaz, A.~L.~Fitzpatrick, E.~Katz, and M.~T.~Walters,
+``Thermalization and hydrodynamics of two-dimensional quantum field theories,''
+\emph{SciPost Phys.} \textbf{12} (2022) 119,
+\href{https://arxiv.org/abs/2105.02229}{arXiv:2105.02229 [hep-th]}.
+
+\bibitem{Gavassino:2023myj}
+L.~Gavassino,
+``Bounds on transport from hydrodynamic stability,''
+\emph{Phys.\ Lett.\ B} \textbf{840} (2023) 137854,
+\href{https://arxiv.org/abs/2301.06651}{arXiv:2301.06651 [hep-th]}.
+
+\bibitem{Gavassino:2023gdn}
+L.~Gavassino, M.~M.~Disconzi, and J.~Noronha,
+``Dispersion relations alone cannot guarantee causality,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{132} (2024) 162301,
+\href{https://arxiv.org/abs/2307.05987}{arXiv:2307.05987 [hep-th]}.
+
+\bibitem{Arean:2023ejh}
+D.~Are\'an, D.~Garc\'ia-Fari\~na, and K.~Landsteiner,
+``Pseudospectra of holographic quasinormal modes,''
+\emph{JHEP} \textbf{12} (2023) 187,
+\href{https://arxiv.org/abs/2307.08751}{arXiv:2307.08751 [hep-th]}.
+
+\bibitem{Hoult:2023clg}
+R.~E.~Hoult and P.~Kovtun,
+``Causality and classical dispersion relations,''
+\emph{Phys.\ Rev.\ D} \textbf{109} (2024) 046018,
+\href{https://arxiv.org/abs/2309.11703}{arXiv:2309.11703 [hep-th]}.
+
+\bibitem{Hippert:2024hnr}
+M.~Hippert, J.~Noronha, and P.~Romatschke,
+``Upper bound on the speed of sound in nuclear matter from transport,''
+\emph{Phys.\ Lett.\ B} \textbf{860} (2025) 139184,
+\href{https://arxiv.org/abs/2402.14085}{arXiv:2402.14085 [nucl-th]}.
+
+\bibitem{Moore:2024mo}
+G.~D.~Moore,
+``Hydrodynamics as sound-speed approaches light-speed,''
+\emph{JHEP} \textbf{06} (2024) 171,
+\href{https://arxiv.org/abs/2404.01968}{arXiv:2404.01968 [hep-ph]}.
+
+\bibitem{Gavassino:2024bh}
+L.~Gavassino,
+``Gapless non-hydrodynamic modes in relativistic kinetic theory,''
+\emph{Phys.\ Rev.\ Research} \textbf{6} (2024) L042043,
+\href{https://arxiv.org/abs/2404.12327}{arXiv:2404.12327 [nucl-th]}.
+
+\bibitem{Davison:2024dd}
+R.~A.~Davison and L.~V.~Delacr\'etaz,
+``Universal thermalization dynamics in (1+1)d QFTs,''
+\emph{SciPost Phys.} \textbf{18} (2025) 177,
+\href{https://arxiv.org/abs/2409.09112}{arXiv:2409.09112 [hep-th]}.
+
+\bibitem{Hui:2025aja}
+L.~Hui, A.~Nicolis, A.~Podo, and S.~Zhou,
+``Microcausality without Lorentz invariance,''
+\emph{JHEP} \textbf{07} (2025) 188,
+\href{https://arxiv.org/abs/2502.04215}{arXiv:2502.04215 [hep-th]}.
+
+\bibitem{Bajec:2025bs}
+M.~Bajec and A.~Soloviev,
+``Relaxation for massive particles: transport and causality,''
+\href{https://arxiv.org/abs/2506.15531}{arXiv:2506.15531 [hep-th]} (Jun.\ 2025).
+
+\bibitem{Creminelli:2025clsz}
+P.~Creminelli, A.~Longo, B.~Salehian, and A.~Zahed,
+``Analyticity and positivity of Green's functions without Lorentz,''
+\emph{JHEP} \textbf{06} (2026) 135,
+\href{https://arxiv.org/abs/2512.10843}{arXiv:2512.10843 [hep-th]}.
+
+\bibitem{Gavassino:2026plb}
+L.~Gavassino,
+``How acausal equations emerge from causal dynamics,''
+\emph{Phys.\ Lett.\ B} \textbf{883} (2026) 141131,
+\href{https://arxiv.org/abs/2604.07031}{arXiv:2604.07031 [nucl-th]}.
+
+\bibitem{Brants:2026uv}
+R.~Brants,
+``Causal UV completions of relativistic hydrodynamics,''
+\href{https://arxiv.org/abs/2605.21377}{arXiv:2605.21377 [hep-th]} (May 2026).
+
+\bibitem{Gavassino:2026prx}
+L.~Gavassino,
+``The Lorentzian geometry of relaxation,''
+\emph{Phys.\ Rev.\ X} \textbf{16} (2026) 041060,
+\href{https://arxiv.org/abs/2607.10148}{arXiv:2607.10148 [nucl-th]}.
+
+\bibitem{Baran:2026bpww}
+R.~Baran, P.~Pikul, H.~J.~Woerdeman, and M.~Wojtylak,
+``The classes of bivariate Schur and Herglotz matrix-valued rational functions: realizations, symmetrizations, and related determinantal representations,''
+\href{https://arxiv.org/abs/2609.03054}{arXiv:2609.03054 [math.FA]} (Sep.\ 2026).
+
+\bibitem{Gavassino:2026cdh}
+L.~Gavassino,
+``The causal diamond of relativistic hydrodynamics,''
+\href{https://arxiv.org/abs/2610.02416}{arXiv:2610.02416 [nucl-th]} (Oct.\ 2026).
+
+\bibitem{Creminelli:2026cmm}
+P.~Creminelli, M.~Mancini, and W.~P.~McBlain,
+``Microcausality bounds on dispersion laws,''
+\href{https://arxiv.org/abs/2611.17407}{arXiv:2611.17407 [hep-th]} (Nov.\ 2026).
+
+\bibitem{Pajer:2026ps}
+E.~Pajer and B.~Salehian,
+``Microcausality bounds on real dispersion relations,''
+\href{https://arxiv.org/abs/2611.38176}{arXiv:2611.38176 [hep-th]} (Nov.\ 2026).
+
+\bibitem{Serantes:2026ser}
+A.~Serantes,
+``Rigorous bounds on transport for hydrodynamic models,''
+\href{https://arxiv.org/abs/2612.02945}{arXiv:2612.02945 [hep-th]} (Dec.\ 2026).
+
+\bibitem{Gavassino:2026gzn}
+L.~Gavassino, Z.-L.~Zhou, and J.~Noronha,
+``Hydrodynamic universality classes in non-normal kinetic theory,''
+\href{https://arxiv.org/abs/2612.10150}{arXiv:2612.10150 [hep-th]} (Dec.\ 2026).
+
+\bibitem{Whetstone:2026a}
+Whetstone Math,
+``The Full-Disc Hydrohedron: Sharp Diffusion Bounds and Sound Attenuation Near the Light Cone,''
+\href{https://hexagonmath.org/2612.03779v1}{hexagon:2612.03779v1} (Dec.\ 2026).
+
+\bibitem{Whetstone:2026b}
+Whetstone Math,
+``Two-Term Logarithmic Asymptotics of the Stiff-Fluid Sound Hydrohedron,''
+\href{https://hexagonmath.org/2612.03775v1}{hexagon:2612.03775v1} (Dec.\ 2026).
+
+\bibitem{Whetstone:2026c}
+Whetstone Math,
+``Realizable Hydrodynamic Dispersion Relations: Reversible-to-RTA Collapse, Nonreversible Coercive Envelopes, and a Certified Nonreversible Separation Witness,''
+\href{https://hexagonmath.org/2612.03782v1}{hexagon:2612.03782v1} (Dec.\ 2026).
+
+\bibitem{Knese:2019}
+G.~Knese,
+``Global bounds on stable polynomials,''
+\emph{Complex Anal.\ Oper.\ Theory} \textbf{13} (2019) 1895--1915,
+\href{https://arxiv.org/abs/1708.01699}{arXiv:1708.01699 [math.CV]}.
+
+\bibitem{Anderson:1974aw}
+J.~L.~Anderson and H.~R.~Witting,
+``A relativistic relaxation-time model for the Boltzmann equation,''
+\emph{Physica} \textbf{74} (1974) 466--488.
+
+\bibitem{Halmos:1964}
+P.~R.~Halmos,
+``Numerical ranges and normal dilations,''
+\emph{Acta Sci.\ Math.\ (Szeged)} \textbf{25} (1964) 1--5.
+
+\bibitem{Davies:2006ds}
+E.~B.~Davies and B.~Simon,
+``Eigenvalue estimates for non-normal matrices and the zeros of random orthogonal polynomials on the unit circle,''
+\emph{J.\ Approx.\ Theory} \textbf{141} (2006) 189--213,
+\href{https://arxiv.org/abs/math/0603098}{arXiv:math/0603098}.
+
+\bibitem{Levy:2014ls}
+E.~Levy and O.~M.~Shalit,
+``Dilation theory in finite dimensions: the possible, the impossible and the unknown,''
+\emph{Rocky Mountain J.\ Math.} \textbf{44} (2014) 203--221,
+\href{https://arxiv.org/abs/1012.4514}{arXiv:1012.4514 [math.FA]}.
+
+\bibitem{Potapov:1955}
+V.~P.~Potapov,
+``The multiplicative structure of $J$-contractive matrix functions,''
+\emph{Trudy Moskov.\ Mat.\ Ob\v{s}\v{c}.} \textbf{4} (1955) 125--236
+(English transl.: \emph{Amer.\ Math.\ Soc.\ Transl.\ (2)} \textbf{15} (1960) 131--243).
+
+\bibitem{Livsic:1973}
+M.~S.~Liv\v{s}ic,
+\emph{Operators, Oscillations, Waves (Open Systems)},
+Transl.\ Math.\ Monogr.\ \textbf{34}, Amer.\ Math.\ Soc., Providence (1973).
+
+\bibitem{Kato:1961}
+T.~Kato,
+``Fractional powers of dissipative operators,''
+\emph{J.\ Math.\ Soc.\ Japan} \textbf{13} (1961) 246--274.
+
+\bibitem{Clark:1972}
+D.~N.~Clark,
+``One dimensional perturbations of restricted shifts,''
+\emph{J.\ Analyse Math.} \textbf{25} (1972) 169--191.
+
+\bibitem{Poltoratski:2006}
+A.~Poltoratski and D.~Sarason,
+``Aleksandrov--Clark measures,''
+in \emph{Recent Advances in Operator-Related Function Theory},
+Contemp.\ Math.\ \textbf{393}, Amer.\ Math.\ Soc., Providence (2006), 1--14.
+
+\bibitem{Roytwarf:1997ry}
+N.~Roytwarf and Y.~Yomdin,
+``Bernstein classes,''
+\emph{Ann.\ Inst.\ Fourier (Grenoble)} \textbf{47} (1997) 825--858.
+
+\bibitem{Garnett:2005gm}
+J.~B.~Garnett and D.~E.~Marshall,
+\emph{Harmonic Measure},
+Cambridge University Press, Cambridge (2005).
+
+\bibitem{Krein:1977}
+M.~G.~Kre\u{\i}n and A.~A.~Nudel'man,
+\emph{The Markov Moment Problem and Extremal Problems},
+Transl.\ Math.\ Monogr.\ \textbf{50}, Amer.\ Math.\ Soc., Providence (1977).
+
+\bibitem{Kneser:1952}
+H.~Kneser,
+``Sur un th\'eor\`eme fondamental de la th\'eorie des jeux,''
+\emph{C.\ R.\ Acad.\ Sci.\ Paris} \textbf{234} (1952) 2418--2420.
+
+\bibitem{Fan:1953}
+K.~Fan,
+``Minimax theorems,''
+\emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} \textbf{39} (1953) 42--47.
+
+\bibitem{Sion:1958}
+M.~Sion,
+``On general minimax theorems,''
+\emph{Pacific J.\ Math.} \textbf{8} (1958) 171--176.
+
+\bibitem{Kato:1995}
+T.~Kato,
+\emph{Perturbation Theory for Linear Operators}, 2nd ed.,
+Springer, Berlin (1995).
+
+\bibitem{Trefethen:2005}
+L.~N.~Trefethen and M.~Embree,
+\emph{Spectra and Pseudospectra: The Behavior of Nonnormal Matrices and Operators},
+Princeton University Press, Princeton (2005).
+
+\bibitem{Rudin:1987}
+W.~Rudin,
+\emph{Real and Complex Analysis}, 3rd ed.,
+McGraw--Hill, New York (1987).
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

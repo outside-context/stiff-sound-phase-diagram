@@ -1,0 +1,9 @@
+name = "stiff_sound_phase_diagram"
+version = "0.8.0"
+defaultTargets = ["StiffSoundPhaseDiagram", "StiffSoundPhaseDiagram.AxiomAudit"]
+
+[[lean_lib]]
+name = "StiffSoundPhaseDiagram"
+
+[[lean_lib]]
+name = "StiffSoundPhaseDiagram.AxiomAudit"

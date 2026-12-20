@@ -1,0 +1,39 @@
+import StiffSoundPhaseDiagram
+
+-- Axiom Audit: every designated theorem must depend strictly on standard Lean axioms
+-- (at most [propext, Classical.choice, Quot.sound]) with zero `sorryAx` and zero `native_decide`.
+
+#print axioms StiffSoundPhaseDiagram.cauchy_schwarz_2d
+#print axioms StiffSoundPhaseDiagram.stieltjes_diff_identity
+#print axioms StiffSoundPhaseDiagram.strip_stieltjes_conversion
+#print axioms StiffSoundPhaseDiagram.primal_leading_tail_cancel
+#print axioms StiffSoundPhaseDiagram.primal_cubic_tail_negative
+#print axioms StiffSoundPhaseDiagram.legendre_e_cancellation
+#print axioms StiffSoundPhaseDiagram.strip_prefactor_identity
+#print axioms StiffSoundPhaseDiagram.fejer_objective_cancellation
+#print axioms StiffSoundPhaseDiagram.cert_C0_lower_int
+#print axioms StiffSoundPhaseDiagram.cert_C0_upper_int
+#print axioms StiffSoundPhaseDiagram.cert_32_over_pi_lower_int
+#print axioms StiffSoundPhaseDiagram.cert_32_over_pi_upper_int
+#print axioms StiffSoundPhaseDiagram.cert_third_term_const_lower_int
+#print axioms StiffSoundPhaseDiagram.cert_third_term_const_upper_int
+#print axioms StiffSoundPhaseDiagram.cert_C0_strictly_inside_prior_bracket
+#print axioms StiffSoundPhaseDiagram.cert_c1_bracket_int
+#print axioms StiffSoundPhaseDiagram.reversible_deficit_nonneg
+#print axioms StiffSoundPhaseDiagram.reversible_fourier_integrand_bound
+#print axioms StiffSoundPhaseDiagram.reversible_fourier_4delta
+#print axioms StiffSoundPhaseDiagram.reversible_angle_deriv_nonneg
+#print axioms StiffSoundPhaseDiagram.stieltjes_realization_norm_one
+#print axioms StiffSoundPhaseDiagram.stieltjes_schur_complement_exact
+#print axioms StiffSoundPhaseDiagram.corner_exponent_identity
+#print axioms StiffSoundPhaseDiagram.corner_exponent_bounds
+#print axioms StiffSoundPhaseDiagram.halfdisc_poisson_kernel_lower
+#print axioms StiffSoundPhaseDiagram.delay_line_D_bounds
+#print axioms StiffSoundPhaseDiagram.contraction_from_0_2
+#print axioms StiffSoundPhaseDiagram.delay_line_coercivity_identity
+#print axioms StiffSoundPhaseDiagram.delay_line_accretive
+#print axioms StiffSoundPhaseDiagram.delay_line_strictly_coercive
+#print axioms StiffSoundPhaseDiagram.delay_line_exact_attenuation_sum
+#print axioms StiffSoundPhaseDiagram.delay_line_gamma_formula
+#print axioms StiffSoundPhaseDiagram.cert_delay_line_breaches_reversible_4
+#print axioms StiffSoundPhaseDiagram.cert_delay_line_N1601_gt_28
